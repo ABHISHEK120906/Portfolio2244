@@ -3,7 +3,6 @@ import { RefreshCw, AlertTriangle } from 'lucide-react';
 import { apiFetch } from '../api/client';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
-import { GlobalUniverseCanvas } from '../components/three/GlobalUniverseCanvas';
 import { HeroSection } from '../components/sections/HeroSection';
 import { AboutSection } from '../components/sections/AboutSection';
 import { TwoWorldsSection } from '../components/sections/TwoWorldsSection';
@@ -50,10 +49,10 @@ export function HomePage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-obsidian-950 px-5">
-        <div className="h-10 w-10 animate-spin border border-white/15 border-t-sky-300" />
-        <p className="mt-6 font-mono text-xs uppercase tracking-[0.26em] text-zinc-400">
-          Loading My Digital Universe
+      <div className="flex min-h-screen flex-col items-center justify-center bg-paper px-5">
+        <div className="h-10 w-10 animate-spin rounded-full border-2 border-rule border-t-accent" />
+        <p className="mt-6 font-mono text-xs uppercase tracking-[0.22em] text-muted">
+          Loading Editorial Portfolio
         </p>
       </div>
     );
@@ -61,22 +60,22 @@ export function HomePage() {
 
   if (error || !data) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-obsidian-950 px-5 text-center">
-        <div className="glass-panel max-w-md p-8">
-          <AlertTriangle className="mx-auto h-8 w-8 text-amber-400" />
-          <h1 className="mt-4 font-display text-2xl font-semibold text-white">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-paper px-5 text-center">
+        <div className="editorial-card max-w-md p-8 shadow-editorialSoft">
+          <AlertTriangle className="mx-auto h-8 w-8 text-accent" />
+          <h1 className="mt-4 font-display text-2xl font-semibold text-ink">
             Portfolio API Unavailable
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+          <p className="mt-2 text-sm leading-relaxed text-muted">
             {error || 'No data returned from the backend API.'}
           </p>
-          <p className="mt-3 font-mono text-[11px] text-zinc-500">
+          <p className="mt-3 font-mono text-[11px] text-muted">
             Verify that the Express backend and Neon PostgreSQL database are running and configured.
           </p>
           <button
             type="button"
             onClick={loadPortfolio}
-            className="mt-6 inline-flex items-center gap-2 bg-zinc-100 px-5 py-2.5 font-mono text-xs font-medium uppercase tracking-[0.16em] text-obsidian-950 hover:bg-sky-200"
+            className="btn-editorial-primary mt-6 inline-flex items-center gap-2 px-5 py-2.5 font-mono text-xs font-medium uppercase tracking-[0.15em]"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Retry Connection
@@ -86,9 +85,20 @@ export function HomePage() {
     );
   }
 
+  const courseCertificates = data.certifications.filter(
+    (c) =>
+      !c.issuer.toLowerCase().includes('forage') &&
+      !c.title.toLowerCase().includes('job simulation')
+  );
+
+  const jobSimulations = data.certifications.filter(
+    (c) =>
+      c.issuer.toLowerCase().includes('forage') ||
+      c.title.toLowerCase().includes('job simulation')
+  );
+
   return (
-    <div className="relative min-h-screen bg-obsidian-950 text-zinc-100">
-      <GlobalUniverseCanvas />
+    <div className="relative min-h-screen bg-paper text-ink">
       <Navbar />
       <main className="relative z-10">
         <HeroSection profile={data.profile} />
@@ -99,20 +109,8 @@ export function HomePage() {
           github={github}
         />
         <ProjectsSection projects={data.projects} />
-        <CertificationsSection
-          certifications={data.certifications.filter(
-            (c) =>
-              !c.issuer.toLowerCase().includes('forage') &&
-              !c.title.toLowerCase().includes('job simulation')
-          )}
-        />
-        <JobSimulationsSection
-          simulations={data.certifications.filter(
-            (c) =>
-              c.issuer.toLowerCase().includes('forage') ||
-              c.title.toLowerCase().includes('job simulation')
-          )}
-        />
+        <CertificationsSection certifications={courseCertificates} />
+        <JobSimulationsSection simulations={jobSimulations} />
         <AcademicRecordsSection
           profile={data.profile}
           education={data.education}
@@ -121,19 +119,12 @@ export function HomePage() {
         />
         <ExperienceSection
           experiences={data.experiences}
-          certifications={data.certifications.filter(
-            (c) =>
-              !c.issuer.toLowerCase().includes('forage') &&
-              !c.title.toLowerCase().includes('job simulation')
-          )}
+          certifications={courseCertificates}
         />
         <ResumeSection profile={data.profile} />
         <ContactSection profile={data.profile} />
       </main>
-      <div className="relative z-10">
-        <Footer profile={data.profile} />
-      </div>
+      <Footer profile={data.profile} />
     </div>
   );
 }
-

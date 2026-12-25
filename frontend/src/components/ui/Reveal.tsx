@@ -8,7 +8,7 @@ interface RevealProps {
   y?: number;
 }
 
-export function Reveal({ children, className = '', delay = 0, y = 20 }: RevealProps) {
+export function Reveal({ children, className = '', delay = 0, y = 22 }: RevealProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y }}
@@ -21,4 +21,3 @@ export function Reveal({ children, className = '', delay = 0, y = 20 }: RevealPr
     </motion.div>
   );
 }
-

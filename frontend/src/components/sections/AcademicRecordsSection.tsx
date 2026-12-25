@@ -53,18 +53,17 @@ export function AcademicRecordsSection({
     subtitle: string;
   } | null>(null);
 
-  const degree = profile?.degree || education[0]?.degree || 'BCA';
+  const degree = profile?.degree || education[0]?.degree || 'Bachelor of Computer Applications (BCA)';
   const university =
     profile?.college || education[0]?.institution || 'G. H. Raisoni SkillTech University';
   const currentSgpa = profile?.sgpa || '9.96';
   const overallCgpa = profile?.cgpa || '9.50';
 
-  // Strictly plot ONLY verified DB values — never invent missing semesters
   const chartData = useMemo(() => {
     const semPoints = academicRecords
       .filter((r) => r.sgpa && !Number.isNaN(Number(r.sgpa)))
       .map((r) => ({
-        label: r.semesterLabel,
+        label: r.semesterLabel.replace('Semester ', 'Sem '),
         value: Number(r.sgpa),
         kind: 'semester' as const,
       }));
@@ -73,22 +72,17 @@ export function AcademicRecordsSection({
       return [
         ...semPoints,
         {
-          label: 'Overall CGPA',
+          label: 'CGPA',
           value: Number(overallCgpa),
           kind: 'cgpa' as const,
         },
       ];
     }
 
-    // Verified summary metrics only when no semester-by-semester breakdown has been uploaded yet
-    const points: Array<{ label: string; value: number; kind: 'sgpa' | 'cgpa' }> = [];
-    if (!Number.isNaN(Number(currentSgpa))) {
-      points.push({ label: 'Current SGPA', value: Number(currentSgpa), kind: 'sgpa' });
-    }
-    if (!Number.isNaN(Number(overallCgpa))) {
-      points.push({ label: 'Overall CGPA', value: Number(overallCgpa), kind: 'cgpa' });
-    }
-    return points;
+    return [
+      { label: 'Current SGPA', value: Number(currentSgpa), kind: 'sgpa' as const },
+      { label: 'Overall CGPA', value: Number(overallCgpa), kind: 'cgpa' as const },
+    ];
   }, [academicRecords, currentSgpa, overallCgpa]);
 
   const approvedMarksheets = useMemo(
@@ -108,43 +102,38 @@ export function AcademicRecordsSection({
   );
 
   return (
-    <section
-      id="academics"
-      className="relative border-b border-white/[0.08] py-24 sm:py-32"
-    >
+    <section id="academics" className="relative border-b border-rule py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
           <SectionHeader
             index="06"
             eyebrow="Academic Records"
             title="Academic Performance Dashboard"
-            description="Verified university standing at G. H. Raisoni SkillTech University. Missing semester records and subject marks are never calculated or invented."
-            accent="dev"
+            description="Verified university standing at G. H. Raisoni SkillTech University. Private identifiers such as roll numbers, registration numbers, and dates of birth remain hidden."
+            accent="data"
           />
         </Reveal>
 
-        {/* Top Verified KPI Row */}
+        {/* Top Verified KPI Cards */}
         <Reveal delay={0.05}>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="glass-panel p-6">
-              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-sky-300">
+            <div className="editorial-card p-6">
+              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-slateEd">
                 <GraduationCap className="h-3.5 w-3.5" />
                 Degree
               </div>
-              <p className="mt-3 font-display text-2xl font-semibold text-white">
+              <p className="mt-3 font-display text-2xl font-semibold text-ink">
                 {degree.toUpperCase().includes('BCA') ? 'BCA' : degree}
               </p>
-              <p className="mt-1 text-xs text-zinc-400">
-                Bachelor of Computer Applications
-              </p>
+              <p className="mt-1 text-xs text-muted">Bachelor of Computer Applications</p>
             </div>
 
-            <div className="glass-panel p-6">
-              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400">
+            <div className="editorial-card p-6">
+              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
                 <BookOpen className="h-3.5 w-3.5" />
                 University
               </div>
-              <p className="mt-3 font-display text-lg font-semibold leading-snug text-white">
+              <p className="mt-3 font-display text-lg font-semibold leading-snug text-ink">
                 {university}
               </p>
               <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-emerald-300">
@@ -152,99 +141,94 @@ export function AcademicRecordsSection({
               </p>
             </div>
 
-            <div className="glass-panel border-sky-300/30 bg-sky-300/[0.04] p-6">
-              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-sky-300">
+            <div className="editorial-card border-slateEd/40 bg-surface p-6">
+              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-slateEd">
                 <TrendingUp className="h-3.5 w-3.5" />
                 Current SGPA
               </div>
               <div className="mt-3 flex items-baseline gap-2">
-                <span className="font-display text-4xl font-semibold tracking-tight text-white">
+                <span className="font-display text-4xl font-semibold tracking-tight text-ink">
                   {currentSgpa}
                 </span>
-                <span className="font-mono text-xs text-zinc-400">/ 10.0</span>
+                <span className="font-mono text-xs text-muted">/ 10.0</span>
               </div>
-              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-sky-300/90">
-                Current Semester
+              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-slateEd">
+                Latest Semester
               </p>
             </div>
 
-            <div className="glass-panel border-amber-400/30 bg-amber-400/[0.04] p-6">
-              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-amber-300">
+            <div className="editorial-card border-accent/45 bg-surface p-6">
+              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
                 <Award className="h-3.5 w-3.5" />
                 Overall CGPA
               </div>
               <div className="mt-3 flex items-baseline gap-2">
-                <span className="font-display text-4xl font-semibold tracking-tight text-white">
+                <span className="font-display text-4xl font-semibold tracking-tight text-ink">
                   {overallCgpa}
                 </span>
-                <span className="font-mono text-xs text-zinc-400">/ 10.0</span>
+                <span className="font-mono text-xs text-muted">/ 10.0</span>
               </div>
-              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-amber-300/90">
+              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-accent">
                 Cumulative Standing
               </p>
             </div>
           </div>
         </Reveal>
 
-        {/* Dashboard Middle Grid: Chart + Achievements & Privacy */}
+        {/* Chart + Achievements & Privacy */}
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Verified Standing Chart */}
           <Reveal delay={0.08} className="lg:col-span-7">
-            <div className="glass-panel flex h-full flex-col p-6 sm:p-7">
-              <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+            <div className="editorial-card flex h-full flex-col p-6 sm:p-8">
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-rule pb-4">
                 <div>
-                  <h3 className="font-display text-lg font-semibold text-white">
-                    Verified Academic Standing
+                  <h3 className="font-display text-xl font-semibold text-ink">
+                    Semester SGPA Progression
                   </h3>
-                  <p className="mt-0.5 font-mono text-[11px] text-zinc-400">
-                    {academicRecords.length > 0
-                      ? 'Approved semester SGPA & cumulative CGPA (10-point scale)'
-                      : 'Verified current SGPA & overall CGPA (10-point scale)'}
+                  <p className="mt-0.5 font-mono text-[11px] text-muted">
+                    Verified scores plotted on a 10-point university scale
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1 border border-emerald-400/30 bg-emerald-400/[0.06] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-emerald-300">
+                <span className="inline-flex items-center gap-1 border border-emerald-300/35 bg-emerald-300/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-emerald-300">
                   <ShieldCheck className="h-3 w-3" />
-                  Verified Data
+                  Verified
                 </span>
               </div>
 
               <div className="h-64 w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart
-                    data={chartData}
-                    margin={{ top: 12, right: 16, left: -12, bottom: 4 }}
-                  >
-                    <CartesianGrid stroke="#34445A" strokeOpacity={0.5} vertical={false} />
+                  <BarChart data={chartData} margin={{ top: 10, right: 12, left: -16, bottom: 4 }}>
+                    <CartesianGrid stroke="#D8D1C8" strokeDasharray="3 3" vertical={false} />
                     <XAxis
                       dataKey="label"
-                      stroke="#AAB6C8"
+                      stroke="#77716B"
                       fontSize={11}
                       tickLine={false}
-                      axisLine={{ stroke: '#34445A' }}
+                      axisLine={{ stroke: '#D8D1C8' }}
                     />
                     <YAxis
-                      domain={[0, 10]}
-                      ticks={[0, 2, 4, 6, 8, 10]}
-                      stroke="#AAB6C8"
+                      domain={[8, 10]}
+                      ticks={[8, 8.5, 9, 9.5, 10]}
+                      stroke="#77716B"
                       fontSize={11}
                       tickLine={false}
                       axisLine={false}
                     />
                     <Tooltip
-                      cursor={{ fill: 'rgba(88,166,255,0.08)' }}
+                      cursor={{ fill: 'rgba(82,109,130,0.08)' }}
                       contentStyle={{
-                        backgroundColor: '#192438',
-                        border: '1px solid #34445A',
+                        backgroundColor: '#FFFFFF',
+                        border: '1px solid #D8D1C8',
+                        borderRadius: 0,
                         fontSize: '12px',
-                        color: '#F8FAFC',
+                        color: '#252525',
                       }}
                       formatter={(val: number) => [`${val.toFixed(2)} / 10`, 'Score']}
                     />
-                    <Bar dataKey="value" maxBarSize={68} radius={[2, 2, 0, 0]}>
+                    <Bar dataKey="value" maxBarSize={56} radius={[2, 2, 0, 0]}>
                       {chartData.map((entry, idx) => (
                         <Cell
                           key={`${entry.label}-${idx}`}
-                          fill={entry.kind === 'cgpa' ? '#FF9B54' : '#58A6FF'}
+                          fill={entry.kind === 'cgpa' ? '#E8794F' : '#526D82'}
                         />
                       ))}
                     </Bar>
@@ -254,42 +238,34 @@ export function AcademicRecordsSection({
             </div>
           </Reveal>
 
-          {/* Academic Achievements + Privacy Shield */}
           <Reveal delay={0.12} className="space-y-6 lg:col-span-5">
-            <div className="glass-panel p-6 sm:p-7">
-              <div className="mb-4 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-amber-300">
+            <div className="editorial-card p-6 sm:p-7">
+              <div className="mb-4 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
                 <Award className="h-4 w-4" />
-                Academic Achievements
+                Academic Highlights
               </div>
 
               {achievements.length === 0 && eduHighlights.length === 0 ? (
-                <p className="text-sm text-zinc-500">
-                  Additional verified academic honors can be added through the Admin Dashboard.
+                <p className="text-sm text-muted">
+                  Additional verified honors can be added through the Admin Dashboard.
                 </p>
               ) : (
                 <ul className="space-y-3">
                   {achievements.map((ach) => (
                     <li
                       key={ach.id}
-                      className="border-l-2 border-amber-400/50 bg-white/[0.02] px-4 py-3"
+                      className="border-l-2 border-accent bg-paper px-4 py-3"
                     >
-                      <p className="font-display text-sm font-medium text-white">
-                        {ach.title}
-                      </p>
-                      <p className="mt-0.5 font-mono text-[11px] text-zinc-400">
-                        {ach.organization}
-                      </p>
-                      {ach.description && (
-                        <p className="mt-1.5 text-xs text-zinc-400">{ach.description}</p>
-                      )}
+                      <p className="font-display text-sm font-semibold text-ink">{ach.title}</p>
+                      <p className="mt-0.5 font-mono text-[11px] text-muted">{ach.organization}</p>
                     </li>
                   ))}
                   {eduHighlights.map((h) => (
                     <li
                       key={h}
-                      className="flex items-center gap-2.5 border border-white/[0.08] bg-white/[0.02] px-3.5 py-2.5 font-mono text-xs text-zinc-200"
+                      className="flex items-center gap-2.5 border border-rule bg-paper px-3.5 py-2.5 font-mono text-xs text-ink"
                     >
-                      <span className="h-1.5 w-1.5 shrink-0 bg-sky-300" />
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-slateEd" />
                       {h}
                     </li>
                   ))}
@@ -297,17 +273,16 @@ export function AcademicRecordsSection({
               )}
             </div>
 
-            <div className="glass-panel border-emerald-400/20 bg-emerald-400/[0.03] p-5">
+            <div className="editorial-card border-emerald-300/35 bg-surface p-5">
               <div className="flex items-start gap-3">
                 <Lock className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-emerald-300">
-                    Privacy &amp; Data Protection
+                  <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-emerald-300">
+                    Privacy Protected
                   </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
-                    Roll numbers, registration numbers, date of birth, and personal identifiers
-                    are strictly hidden from public API responses. Marksheets are displayed only
-                    after explicit admin approval.
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                    Roll numbers, registration numbers, dates of birth, and unapproved raw
+                    grade card scans are hidden from all public API endpoints and previews.
                   </p>
                 </div>
               </div>
@@ -315,64 +290,54 @@ export function AcademicRecordsSection({
           </Reveal>
         </div>
 
-        {/* Semester-wise Records & Subject Marks */}
+        {/* Semester-wise Accordion Records */}
         <Reveal delay={0.14} className="mt-8">
-          <div className="glass-panel overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-6 py-4">
-              <h3 className="font-display text-lg font-semibold text-white">
+          <div className="editorial-card overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule bg-paper px-6 py-4">
+              <h3 className="font-display text-xl font-semibold text-ink">
                 Semester-wise Academic Records
               </h3>
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">
-                {academicRecords.length} approved{' '}
-                {academicRecords.length === 1 ? 'record' : 'records'}
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                {academicRecords.length} verified{' '}
+                {academicRecords.length === 1 ? 'semester' : 'semesters'}
               </span>
             </div>
 
             {academicRecords.length === 0 ? (
               <div className="p-8 text-center">
-                <FileText className="mx-auto h-7 w-7 text-zinc-600" />
-                <p className="mt-3 font-mono text-xs uppercase tracking-[0.14em] text-zinc-400">
+                <FileText className="mx-auto h-7 w-7 text-muted" />
+                <p className="mt-3 font-mono text-xs uppercase tracking-[0.14em] text-ink">
                   No Detailed Semester Records Published Yet
-                </p>
-                <p className="mx-auto mt-2 max-w-lg text-sm text-zinc-500">
-                  Semester-wise breakdowns, subject marks, and verified marksheets can be
-                  uploaded and approved through the secure Admin Dashboard. Missing results are
-                  never calculated or fabricated.
                 </p>
               </div>
             ) : (
-              <div className="divide-y divide-white/[0.08]">
+              <div className="divide-y divide-rule">
                 {academicRecords.map((rec) => {
                   const isExpanded = expandedSemId === rec.id;
                   const hasSubjects = rec.showMarksPublic && rec.subjects.length > 0;
 
                   return (
-                    <div key={rec.id} className="bg-transparent">
+                    <div key={rec.id} className="bg-surface">
                       <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-5">
                         <div className="flex flex-wrap items-center gap-4">
-                          <span className="flex h-10 w-10 items-center justify-center border border-sky-300/35 bg-sky-300/[0.08] font-mono text-xs font-semibold text-sky-200">
+                          <span className="flex h-10 w-10 items-center justify-center border border-slateEd bg-slateEd/10 font-mono text-xs font-semibold text-slateEd">
                             S{rec.semesterNumber}
                           </span>
                           <div>
-                            <h4 className="font-display text-base font-semibold text-white">
+                            <h4 className="font-display text-lg font-semibold text-ink">
                               {rec.semesterLabel}
                             </h4>
-                            <p className="mt-0.5 font-mono text-[11px] text-zinc-400">
+                            <p className="mt-0.5 font-mono text-[11px] text-muted">
                               {[rec.academicYear, rec.resultStatus].filter(Boolean).join(' • ') ||
                                 'Approved Academic Record'}
                             </p>
                           </div>
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-3">
+                        <div className="flex flex-wrap items-center gap-2.5">
                           {rec.sgpa && (
-                            <span className="border border-sky-300/35 bg-sky-300/[0.08] px-3 py-1 font-mono text-xs text-sky-200">
+                            <span className="border border-accent/40 bg-accent/10 px-3 py-1 font-mono text-xs font-medium text-accent">
                               SGPA: {rec.sgpa}
-                            </span>
-                          )}
-                          {rec.totalMarks && (
-                            <span className="border border-white/[0.12] bg-white/[0.03] px-3 py-1 font-mono text-xs text-zinc-300">
-                              Marks: {rec.totalMarks}
                             </span>
                           )}
                           {rec.marksheet && (
@@ -386,7 +351,7 @@ export function AcademicRecordsSection({
                                   }`,
                                 })
                               }
-                              className="inline-flex items-center gap-1.5 border border-amber-400/35 bg-amber-400/[0.08] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-amber-300 hover:bg-amber-400/[0.16]"
+                              className="inline-flex items-center gap-1.5 border border-ink bg-ink px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-paper hover:bg-accent hover:border-accent"
                             >
                               <Eye className="h-3 w-3" />
                               Marksheet
@@ -395,10 +360,8 @@ export function AcademicRecordsSection({
                           {hasSubjects && (
                             <button
                               type="button"
-                              onClick={() =>
-                                setExpandedSemId(isExpanded ? null : rec.id)
-                              }
-                              className="inline-flex items-center gap-1 border border-white/[0.12] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-300 hover:border-white/30 hover:text-white"
+                              onClick={() => setExpandedSemId(isExpanded ? null : rec.id)}
+                              className="inline-flex items-center gap-1 border border-rule bg-paper px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink hover:border-ink"
                             >
                               Subjects ({rec.subjects.length})
                               {isExpanded ? (
@@ -412,38 +375,30 @@ export function AcademicRecordsSection({
                       </div>
 
                       {hasSubjects && isExpanded && (
-                        <div className="overflow-x-auto border-t border-white/[0.06] bg-obsidian-950/60 px-6 py-4">
+                        <div className="overflow-x-auto border-t border-rule bg-paper px-6 py-4">
                           <table className="w-full min-w-[540px] text-left text-xs">
                             <thead>
-                              <tr className="border-b border-white/[0.08] font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
+                              <tr className="border-b border-rule font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                                <th className="py-2.5 pr-4">Course Code</th>
                                 <th className="py-2.5 pr-4">Subject</th>
-                                <th className="py-2.5 pr-4">Code</th>
-                                <th className="py-2.5 pr-4">Marks</th>
-                                <th className="py-2.5 pr-4">Grade</th>
-                                <th className="py-2.5">Credits</th>
+                                <th className="py-2.5 pr-4">Credits</th>
+                                <th className="py-2.5">Grade</th>
                               </tr>
                             </thead>
-                            <tbody className="divide-y divide-white/[0.05]">
+                            <tbody className="divide-y divide-rule/70">
                               {rec.subjects.map((sub, idx) => (
                                 <tr key={sub.id ?? `${sub.subjectName}-${idx}`}>
-                                  <td className="py-2.5 pr-4 font-medium text-zinc-200">
-                                    {sub.subjectName}
-                                  </td>
-                                  <td className="py-2.5 pr-4 font-mono text-zinc-500">
+                                  <td className="py-2.5 pr-4 font-mono text-muted">
                                     {sub.subjectCode || '—'}
                                   </td>
-                                  <td className="py-2.5 pr-4 font-mono text-zinc-300">
-                                    {sub.marksObtained
-                                      ? `${sub.marksObtained}${
-                                          sub.maxMarks ? ` / ${sub.maxMarks}` : ''
-                                        }`
-                                      : '—'}
+                                  <td className="py-2.5 pr-4 font-medium text-ink">
+                                    {sub.subjectName}
                                   </td>
-                                  <td className="py-2.5 pr-4 font-mono text-sky-300">
-                                    {sub.grade || '—'}
-                                  </td>
-                                  <td className="py-2.5 font-mono text-zinc-400">
+                                  <td className="py-2.5 pr-4 font-mono text-muted">
                                     {sub.credits || '—'}
+                                  </td>
+                                  <td className="py-2.5 font-mono font-semibold text-slateEd">
+                                    {sub.grade || '—'}
                                   </td>
                                 </tr>
                               ))}
@@ -459,27 +414,26 @@ export function AcademicRecordsSection({
           </div>
         </Reveal>
 
-        {/* Approved Uploaded Marksheets Gallery */}
         {approvedMarksheets.length > 0 && (
           <Reveal delay={0.18} className="mt-8">
-            <h3 className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
+            <h3 className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
               Approved Uploaded Marksheets
             </h3>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {approvedMarksheets.map(({ record, doc }) => (
                 <div
                   key={doc.id}
-                  className="glass-panel flex items-center justify-between gap-4 p-5"
+                  className="editorial-card flex items-center justify-between gap-4 p-5"
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-amber-400/35 bg-amber-400/[0.08] text-amber-300">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-accent/35 bg-accent/10 text-accent">
                       <FileText className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
-                      <p className="truncate font-display text-sm font-medium text-white">
+                      <p className="truncate font-display text-sm font-semibold text-ink">
                         {doc.title}
                       </p>
-                      <p className="truncate font-mono text-[10px] text-zinc-400">
+                      <p className="truncate font-mono text-[10px] text-muted">
                         {record.semesterLabel}
                       </p>
                     </div>
@@ -494,7 +448,7 @@ export function AcademicRecordsSection({
                         }`,
                       })
                     }
-                    className="shrink-0 border border-white/[0.14] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-200 hover:border-amber-300/60 hover:text-amber-200"
+                    className="btn-editorial-secondary shrink-0 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em]"
                   >
                     Preview
                   </button>
