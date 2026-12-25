@@ -11,16 +11,17 @@ interface ResumeSectionProps {
 export function ResumeSection({ profile }: ResumeSectionProps) {
   const resumeSrc = resolveMediaUrl(profile?.resumeUrl);
   const isPdf = resumeSrc ? /\.pdf($|\?)/i.test(resumeSrc) : false;
+  const isImage = resumeSrc ? /\.(png|jpe?g|webp)($|\?)/i.test(resumeSrc) : false;
 
   return (
     <section id="resume" className="relative border-b border-white/[0.08] py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
           <SectionHeader
-            index="06"
+            index="08"
             eyebrow="Resume"
             title="Curriculum Vitae"
-            description="Preview or download the latest verified resume PDF."
+            description="Preview or download the latest verified resume."
             accent="data"
           />
         </Reveal>
@@ -79,6 +80,14 @@ export function ResumeSection({ profile }: ResumeSectionProps) {
                     src={`${resumeSrc}#toolbar=0&navpanes=0`}
                     title="Resume PDF Preview"
                     className="h-full w-full bg-white"
+                  />
+                </div>
+              ) : resumeSrc && isImage ? (
+                <div className="max-h-[560px] w-full overflow-auto border border-white/[0.1] bg-white p-2">
+                  <img
+                    src={resumeSrc}
+                    alt={`${profile?.fullName || 'Abhishek Mutthalkar'} Resume`}
+                    className="mx-auto h-auto w-full object-contain"
                   />
                 </div>
               ) : (
