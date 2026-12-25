@@ -40,65 +40,61 @@ export function DocumentPreviewModal({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/70 p-4 backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={title}
       onClick={onClose}
     >
       <div
-        className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden border border-rule bg-surface shadow-editorial"
+        className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden border border-ink bg-surface"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-rule bg-paper px-5 py-4 sm:px-6">
+        <div className="flex items-start justify-between gap-4 border-b border-rule bg-surface px-5 py-4 sm:px-6">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <FileText className="h-4 w-4 shrink-0 text-accent" />
-              <h3 className="truncate font-display text-lg font-semibold text-ink sm:text-xl">
-                {title}
-              </h3>
+              <FileText className="h-4 w-4 shrink-0 text-ink" />
+              <h3 className="truncate font-display text-lg font-bold text-ink">{title}</h3>
               {isPublicApproved && (
-                <span className="inline-flex items-center gap-1 border border-emerald-300/40 bg-emerald-300/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-emerald-300">
+                <span className="inline-flex items-center gap-1 border border-ink px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-ink">
                   <ShieldCheck className="h-3 w-3" />
                   Verified
                 </span>
               )}
             </div>
-            {subtitle && (
-              <p className="mt-1 font-mono text-xs text-muted">{subtitle}</p>
-            )}
+            {subtitle && <p className="mt-1 font-mono text-[11px] text-subtle">{subtitle}</p>}
           </div>
 
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center border border-rule bg-surface text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center border border-rule text-ink hover:border-ink hover:bg-ink hover:text-surface"
             aria-label="Close document preview"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-auto bg-linen p-4 sm:p-6">
+        <div className="flex-1 overflow-auto bg-paper p-4 sm:p-6">
           {!resolvedUrl ? (
             <div className="flex min-h-[260px] flex-col items-center justify-center text-center">
-              <FileText className="h-10 w-10 text-muted" />
-              <p className="mt-3 text-sm text-muted">
-                No file preview is attached to this record yet.
+              <FileText className="h-9 w-9 text-subtle" />
+              <p className="mt-3 text-xs text-muted">
+                No file preview attached to this record.
               </p>
               {credentialUrl && (
                 <a
                   href={credentialUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-editorial-primary mt-4 inline-flex items-center gap-2 px-4 py-2 font-mono text-xs uppercase tracking-[0.14em]"
+                  className="btn-editorial-primary mt-4 inline-flex items-center gap-2 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em]"
                 >
                   Open Credential URL <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               )}
             </div>
           ) : isImage ? (
-            <div className="flex items-center justify-center bg-surface p-2 border border-rule">
+            <div className="flex items-center justify-center border border-rule bg-surface p-2">
               <img
                 src={resolvedUrl}
                 alt={title}
@@ -114,14 +110,14 @@ export function DocumentPreviewModal({
           ) : null}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-rule bg-paper px-5 py-3.5 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-rule bg-surface px-5 py-3.5 sm:px-6">
           <div className="flex flex-wrap items-center gap-2">
             {resolvedUrl && (
               <a
                 href={resolvedUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-editorial-primary inline-flex items-center gap-1.5 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em]"
+                className="btn-editorial-primary inline-flex items-center gap-1.5 px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em]"
               >
                 <Download className="h-3.5 w-3.5" />
                 Open / Download
@@ -132,16 +128,16 @@ export function DocumentPreviewModal({
                 href={credentialUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-editorial-secondary inline-flex items-center gap-1.5 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em]"
+                className="btn-editorial-secondary inline-flex items-center gap-1.5 px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em]"
               >
-                Verify Credential <ExternalLink className="h-3.5 w-3.5" />
+                Verify <ExternalLink className="h-3.5 w-3.5" />
               </a>
             )}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="border border-rule bg-surface px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted hover:border-ink hover:text-ink"
+            className="border border-rule px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted hover:border-ink hover:text-ink"
           >
             Close
           </button>

@@ -18,7 +18,7 @@ import {
 } from '../../types/portfolio';
 
 const inputCls =
-  'w-full border border-white/[0.12] bg-obsidian-950/80 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 outline-none focus:border-sky-300/70';
+  'w-full border border-rule bg-obsidian-950/80 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 outline-none focus:border-sky-300/70';
 const labelCls = 'mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400';
 
 interface DocumentsManagerProps {
@@ -206,7 +206,7 @@ export function DocumentsManager({
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="font-display text-2xl font-semibold text-white">
+          <h2 className="font-display text-2xl font-semibold text-ink">
             Document Management Vault
           </h2>
           <p className="mt-1 text-xs text-zinc-400">
@@ -289,7 +289,7 @@ export function DocumentsManager({
         {!editingId && (
           <div className="sm:col-span-2">
             <label className={labelCls}>Upload File (PDF, PNG, JPEG, WebP — max 8 MB)</label>
-            <label className="flex cursor-pointer items-center justify-between gap-3 border border-dashed border-white/[0.18] bg-obsidian-950/60 px-4 py-4 text-xs text-zinc-300 hover:border-sky-300/60">
+            <label className="flex cursor-pointer items-center justify-between gap-3 border border-dashed border-rule bg-obsidian-950/60 px-4 py-4 text-xs text-zinc-300 hover:border-sky-300/60">
               <span className="flex items-center gap-2.5 truncate">
                 <Upload className="h-4 w-4 shrink-0 text-sky-300" />
                 {selectedFile
@@ -343,7 +343,7 @@ export function DocumentsManager({
           <button
             type="submit"
             disabled={submitting}
-            className="bg-zinc-100 px-5 py-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-obsidian-950 hover:bg-sky-200 disabled:opacity-60"
+            className="bg-ink text-surface hover:bg-btnHover px-5 py-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-surface hover:bg-sky-200 disabled:opacity-60"
           >
             {submitting
               ? 'Saving...'
@@ -355,7 +355,7 @@ export function DocumentsManager({
             <button
               type="button"
               onClick={resetForm}
-              className="border border-white/20 px-4 py-2 font-mono text-xs uppercase text-zinc-300"
+              className="border border-rule px-4 py-2 font-mono text-xs uppercase text-zinc-300"
             >
               Cancel
             </button>
@@ -373,7 +373,7 @@ export function DocumentsManager({
             className={`border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] ${
               filterType === t
                 ? 'border-sky-300/60 bg-sky-300/[0.12] text-sky-200'
-                : 'border-white/[0.1] text-zinc-400 hover:text-white'
+                : 'border-rule text-zinc-400 hover:text-ink'
             }`}
           >
             {t === 'ALL' ? `All (${documents.length})` : t}
@@ -394,15 +394,15 @@ export function DocumentsManager({
               className="glass-panel flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center"
             >
               <div className="flex min-w-0 items-start gap-3.5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-white/[0.12] bg-white/[0.03] text-sky-300">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-rule bg-paper text-sky-300">
                   <FileText className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h4 className="truncate font-display text-base font-medium text-white">
+                    <h4 className="truncate font-display text-base font-medium text-ink">
                       {doc.title}
                     </h4>
-                    <span className="border border-white/[0.12] bg-white/[0.03] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-300">
+                    <span className="border border-rule bg-paper px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-300">
                       {doc.docType}
                     </span>
                     {doc.category && (
@@ -445,7 +445,7 @@ export function DocumentsManager({
                   type="button"
                   title="Preview document"
                   onClick={() => openPreview(doc)}
-                  className="inline-flex items-center gap-1 border border-white/[0.14] px-2.5 py-1.5 font-mono text-[10px] uppercase text-zinc-200 hover:border-sky-300/60 hover:text-sky-200"
+                  className="inline-flex items-center gap-1 border border-rule px-2.5 py-1.5 font-mono text-[10px] uppercase text-zinc-200 hover:border-sky-300/60 hover:text-sky-200"
                 >
                   <Eye className="h-3 w-3" /> Preview
                 </button>
@@ -453,7 +453,7 @@ export function DocumentsManager({
                   type="button"
                   title="Replace stored file"
                   onClick={() => triggerReplace(doc.id)}
-                  className="border border-white/[0.12] p-2 text-zinc-300 hover:border-amber-300/60 hover:text-amber-200"
+                  className="border border-rule p-2 text-zinc-300 hover:border-amber-300/60 hover:text-amber-200"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
                 </button>
@@ -472,7 +472,7 @@ export function DocumentsManager({
                       sortOrder: doc.sortOrder,
                     });
                   }}
-                  className="border border-white/[0.12] p-2 text-zinc-300 hover:border-white/40"
+                  className="border border-rule p-2 text-zinc-300 hover:border-rule"
                 >
                   <Pencil className="h-3.5 w-3.5" />
                 </button>
@@ -480,7 +480,7 @@ export function DocumentsManager({
                   type="button"
                   title="Delete document"
                   onClick={() => handleDelete(doc)}
-                  className="border border-white/[0.12] p-2 text-zinc-400 hover:border-red-400/50 hover:text-red-300"
+                  className="border border-rule p-2 text-zinc-400 hover:border-red-400/50 hover:text-red-300"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>

@@ -55,7 +55,7 @@ type TabKey =
   | 'messages';
 
 const inputCls =
-  'w-full border border-white/[0.12] bg-obsidian-950/80 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 outline-none focus:border-sky-300/70';
+  'w-full border border-rule bg-obsidian-950/80 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 outline-none focus:border-sky-300/70';
 const labelCls = 'mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400';
 
 export function AdminDashboardPage() {
@@ -145,7 +145,7 @@ export function AdminDashboardPage() {
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-obsidian-950">
-        <div className="h-9 w-9 animate-spin border border-white/15 border-t-sky-300" />
+        <div className="h-9 w-9 animate-spin border border-rule border-t-sky-300" />
       </div>
     );
   }
@@ -171,7 +171,7 @@ export function AdminDashboardPage() {
   return (
     <div className="min-h-screen bg-obsidian-950 text-zinc-100">
       {/* Top Bar */}
-      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-obsidian-950/90 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-rule bg-obsidian-950/90 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
           <div className="flex items-center gap-3">
             <span className="flex h-7 w-7 items-center justify-center border border-sky-300/40 bg-sky-300/[0.08] font-display text-xs font-semibold text-sky-200">
@@ -189,14 +189,14 @@ export function AdminDashboardPage() {
             <Link
               to="/"
               target="_blank"
-              className="inline-flex items-center gap-1.5 border border-white/[0.12] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-300 hover:border-white/30 hover:text-white"
+              className="inline-flex items-center gap-1.5 border border-rule px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-300 hover:border-rule hover:text-ink"
             >
               View Live Site <ExternalLink className="h-3 w-3" />
             </Link>
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 border border-white/[0.12] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-300 hover:border-red-400/50 hover:text-red-200"
+              className="inline-flex items-center gap-1.5 border border-rule px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-300 hover:border-red-400/50 hover:text-red-200"
             >
               <LogOut className="h-3 w-3" />
               Logout
@@ -231,7 +231,7 @@ export function AdminDashboardPage() {
                   className={`flex items-center justify-between gap-2 px-3.5 py-2.5 text-left font-mono text-[11px] uppercase tracking-[0.12em] transition-colors lg:w-full ${
                     active
                       ? 'bg-sky-300/[0.12] text-sky-200 border-l-2 border-sky-300'
-                      : 'text-zinc-400 hover:bg-white/[0.03] hover:text-zinc-100 border-l-2 border-transparent'
+                      : 'text-zinc-400 hover:bg-paper hover:text-zinc-100 border-l-2 border-transparent'
                   }`}
                 >
                   <span className="flex items-center gap-2.5">
@@ -242,8 +242,8 @@ export function AdminDashboardPage() {
                     <span
                       className={`px-1.5 py-0.5 text-[10px] ${
                         key === 'messages'
-                          ? 'bg-amber-400 text-obsidian-950 font-semibold'
-                          : 'bg-white/[0.06] text-zinc-400'
+                          ? 'bg-amber-400 text-surface font-semibold'
+                          : 'bg-paper text-zinc-400'
                       }`}
                     >
                       {badge}
@@ -274,14 +274,14 @@ export function AdminDashboardPage() {
                     <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
                       {card.label}
                     </p>
-                    <p className="mt-2 font-display text-3xl font-semibold text-white">
+                    <p className="mt-2 font-display text-3xl font-semibold text-ink">
                       {card.val}
                     </p>
                   </div>
                 ))}
               </div>
               <div className="glass-panel p-6">
-                <h2 className="font-display text-lg font-semibold text-white">Quick Actions</h2>
+                <h2 className="font-display text-lg font-semibold text-ink">Quick Actions</h2>
                 <p className="mt-1 text-sm text-zinc-400">
                   Update your portrait, upload your resume PDF, link your GitHub username, add new Data Analytics dashboards, or read contact submissions.
                 </p>
@@ -289,14 +289,14 @@ export function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => setTab('profile')}
-                    className="bg-zinc-100 px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] text-obsidian-950 hover:bg-sky-200"
+                    className="bg-ink text-surface hover:bg-btnHover px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] text-surface hover:bg-sky-200"
                   >
                     Edit Profile &amp; Resume
                   </button>
                   <button
                     type="button"
                     onClick={() => setTab('projects')}
-                    className="border border-white/20 px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] text-zinc-200 hover:border-white/40"
+                    className="border border-rule px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] text-zinc-200 hover:border-rule"
                   >
                     Manage Projects
                   </button>
@@ -518,7 +518,7 @@ function ProfileEditor({
 
   return (
     <form onSubmit={handleSubmit} className="glass-panel space-y-6 p-6 sm:p-8">
-      <h2 className="font-display text-2xl font-semibold text-white">Profile, Contact &amp; Resume</h2>
+      <h2 className="font-display text-2xl font-semibold text-ink">Profile, Contact &amp; Resume</h2>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
@@ -600,12 +600,12 @@ function ProfileEditor({
           <label className={labelCls}>GitHub Username (for live API)</label>
           <input className={inputCls} value={form.githubUsername} onChange={(e) => setForm({ ...form, githubUsername: e.target.value })} />
         </div>
-        <div className="sm:col-span-2 grid grid-cols-1 gap-4 border-t border-white/[0.08] pt-5 sm:grid-cols-2">
+        <div className="sm:col-span-2 grid grid-cols-1 gap-4 border-t border-rule pt-5 sm:grid-cols-2">
           <div>
             <label className={labelCls}>Profile Photo URL (or upload)</label>
             <div className="flex gap-2">
               <input className={inputCls} value={form.avatarUrl} onChange={(e) => setForm({ ...form, avatarUrl: e.target.value })} placeholder="/uploads/... or https://..." />
-              <label className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 border border-white/20 px-3 font-mono text-[10px] uppercase text-zinc-200 hover:border-sky-300/60">
+              <label className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 border border-rule px-3 font-mono text-[10px] uppercase text-zinc-200 hover:border-sky-300/60">
                 <Upload className="h-3.5 w-3.5" />
                 <input type="file" accept="image/*" className="hidden" onChange={(e) => handleUpload('avatarUrl', e.target.files?.[0])} />
               </label>
@@ -615,7 +615,7 @@ function ProfileEditor({
             <label className={labelCls}>Resume PDF URL (or upload)</label>
             <div className="flex gap-2">
               <input className={inputCls} value={form.resumeUrl} onChange={(e) => setForm({ ...form, resumeUrl: e.target.value })} placeholder="/uploads/... or https://..." />
-              <label className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 border border-white/20 px-3 font-mono text-[10px] uppercase text-zinc-200 hover:border-amber-400/60">
+              <label className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 border border-rule px-3 font-mono text-[10px] uppercase text-zinc-200 hover:border-amber-400/60">
                 <Upload className="h-3.5 w-3.5" />
                 <input type="file" accept="application/pdf" className="hidden" onChange={(e) => handleUpload('resumeUrl', e.target.files?.[0])} />
               </label>
@@ -627,7 +627,7 @@ function ProfileEditor({
       <button
         type="submit"
         disabled={saving}
-        className="bg-zinc-100 px-6 py-2.5 font-mono text-xs font-medium uppercase tracking-[0.16em] text-obsidian-950 hover:bg-sky-200 disabled:opacity-60"
+        className="bg-ink text-surface hover:bg-btnHover px-6 py-2.5 font-mono text-xs font-medium uppercase tracking-[0.16em] text-surface hover:bg-sky-200 disabled:opacity-60"
       >
         {saving ? 'Saving...' : 'Save Profile'}
       </button>
@@ -737,8 +737,8 @@ function ProjectsManager({
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
-        <h2 className="font-display text-2xl font-semibold text-white">Projects</h2>
-        <button type="button" onClick={openNew} className="inline-flex items-center gap-2 bg-zinc-100 px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] text-obsidian-950 hover:bg-sky-200">
+        <h2 className="font-display text-2xl font-semibold text-ink">Projects</h2>
+        <button type="button" onClick={openNew} className="inline-flex items-center gap-2 bg-ink text-surface hover:bg-btnHover px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] text-surface hover:bg-sky-200">
           <Plus className="h-3.5 w-3.5" /> Add Project
         </button>
       </div>
@@ -746,7 +746,7 @@ function ProjectsManager({
       {formOpen && (
         <form onSubmit={submit} className="glass-panel space-y-4 p-6">
           <div className="flex items-center justify-between">
-            <h3 className="font-display text-lg text-white">{editingId ? 'Edit Project' : 'New Project'}</h3>
+            <h3 className="font-display text-lg text-ink">{editingId ? 'Edit Project' : 'New Project'}</h3>
             <button type="button" onClick={() => setFormOpen(false)}><X className="h-4 w-4 text-zinc-400" /></button>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -771,7 +771,7 @@ function ProjectsManager({
               <label className={labelCls}>Screenshot URL (or upload)</label>
               <div className="flex gap-2">
                 <input className={inputCls} value={form.imageUrl} onChange={(e) => setForm({ ...form, imageUrl: e.target.value })} />
-                <label className="inline-flex shrink-0 cursor-pointer items-center border border-white/20 px-3 text-zinc-200 hover:border-sky-300/60">
+                <label className="inline-flex shrink-0 cursor-pointer items-center border border-rule px-3 text-zinc-200 hover:border-sky-300/60">
                   <Upload className="h-3.5 w-3.5" />
                   <input type="file" accept="image/*" className="hidden" onChange={async (e) => {
                     const f = e.target.files?.[0];
@@ -789,7 +789,7 @@ function ProjectsManager({
             <input type="checkbox" checked={form.featured} onChange={(e) => setForm({ ...form, featured: e.target.checked })} />
             Featured project
           </label>
-          <button type="submit" className="bg-zinc-100 px-5 py-2 font-mono text-xs uppercase tracking-[0.14em] text-obsidian-950 hover:bg-sky-200">Save Project</button>
+          <button type="submit" className="bg-ink text-surface hover:bg-btnHover px-5 py-2 font-mono text-xs uppercase tracking-[0.14em] text-surface hover:bg-sky-200">Save Project</button>
         </form>
       )}
 
@@ -798,12 +798,12 @@ function ProjectsManager({
           <div key={p.id} className="glass-panel flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center">
             <div>
               <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-sky-300">{p.world}</span>
-              <h3 className="mt-1 font-display text-lg font-semibold text-white">{p.title}</h3>
+              <h3 className="mt-1 font-display text-lg font-semibold text-ink">{p.title}</h3>
               <p className="mt-1 text-xs text-zinc-400">{p.technologies.join(' • ')}</p>
             </div>
             <div className="flex items-center gap-2">
-              <button type="button" onClick={() => openEdit(p)} className="border border-white/[0.12] p-2 text-zinc-300 hover:border-white/40"><Pencil className="h-3.5 w-3.5" /></button>
-              <button type="button" onClick={() => remove(p.id)} className="border border-white/[0.12] p-2 text-zinc-400 hover:border-red-400/50 hover:text-red-300"><Trash2 className="h-3.5 w-3.5" /></button>
+              <button type="button" onClick={() => openEdit(p)} className="border border-rule p-2 text-zinc-300 hover:border-rule"><Pencil className="h-3.5 w-3.5" /></button>
+              <button type="button" onClick={() => remove(p.id)} className="border border-rule p-2 text-zinc-400 hover:border-red-400/50 hover:text-red-300"><Trash2 className="h-3.5 w-3.5" /></button>
             </div>
           </div>
         ))}
@@ -842,7 +842,7 @@ function SkillsManager({
 
   return (
     <div className="space-y-6">
-      <h2 className="font-display text-2xl font-semibold text-white">Skills (No fake proficiency percentages)</h2>
+      <h2 className="font-display text-2xl font-semibold text-ink">Skills (No fake proficiency percentages)</h2>
       <form onSubmit={submit} className="glass-panel grid grid-cols-1 gap-4 p-6 sm:grid-cols-2">
         <div><label className={labelCls}>Skill Name</label><input className={inputCls} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required /></div>
         <div>
@@ -856,8 +856,8 @@ function SkillsManager({
         <div><label className={labelCls}>Sort Order</label><input type="number" className={inputCls} value={form.sortOrder} onChange={(e) => setForm({ ...form, sortOrder: Number(e.target.value) })} /></div>
         <div className="sm:col-span-2"><label className={labelCls}>Description</label><input className={inputCls} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></div>
         <div className="sm:col-span-2 flex gap-2">
-          <button type="submit" className="bg-zinc-100 px-5 py-2 font-mono text-xs uppercase tracking-[0.14em] text-obsidian-950 hover:bg-sky-200">{editingId ? 'Update Skill' : 'Add Skill'}</button>
-          {editingId && <button type="button" onClick={() => { setEditingId(null); setForm({ name: '', world: 'FULL_STACK', category: '', description: '', sortOrder: 0 }); }} className="border border-white/20 px-4 py-2 font-mono text-xs uppercase text-zinc-300">Cancel</button>}
+          <button type="submit" className="bg-ink text-surface hover:bg-btnHover px-5 py-2 font-mono text-xs uppercase tracking-[0.14em] text-surface hover:bg-sky-200">{editingId ? 'Update Skill' : 'Add Skill'}</button>
+          {editingId && <button type="button" onClick={() => { setEditingId(null); setForm({ name: '', world: 'FULL_STACK', category: '', description: '', sortOrder: 0 }); }} className="border border-rule px-4 py-2 font-mono text-xs uppercase text-zinc-300">Cancel</button>}
         </div>
       </form>
 
@@ -868,11 +868,11 @@ function SkillsManager({
               <span className={`font-mono text-[9px] uppercase tracking-[0.16em] ${s.world === 'FULL_STACK' ? 'text-sky-300' : 'text-amber-400'}`}>
                 {s.world === 'FULL_STACK' ? 'Full Stack' : 'Data Analytics'} / {s.category}
               </span>
-              <p className="font-display text-base text-white">{s.name}</p>
+              <p className="font-display text-base text-ink">{s.name}</p>
             </div>
             <div className="flex gap-1.5">
-              <button type="button" onClick={() => { setEditingId(s.id); setForm({ name: s.name, world: s.world, category: s.category, description: s.description ?? '', sortOrder: s.sortOrder }); }} className="border border-white/[0.12] p-1.5 text-zinc-300 hover:border-white/40"><Pencil className="h-3 w-3" /></button>
-              <button type="button" onClick={async () => { if (confirm('Delete skill?')) { await apiFetch(`/api/admin/skills/${s.id}`, { method: 'DELETE' }); await onChange(); } }} className="border border-white/[0.12] p-1.5 text-zinc-400 hover:text-red-300"><Trash2 className="h-3 w-3" /></button>
+              <button type="button" onClick={() => { setEditingId(s.id); setForm({ name: s.name, world: s.world, category: s.category, description: s.description ?? '', sortOrder: s.sortOrder }); }} className="border border-rule p-1.5 text-zinc-300 hover:border-rule"><Pencil className="h-3 w-3" /></button>
+              <button type="button" onClick={async () => { if (confirm('Delete skill?')) { await apiFetch(`/api/admin/skills/${s.id}`, { method: 'DELETE' }); await onChange(); } }} className="border border-rule p-1.5 text-zinc-400 hover:text-red-300"><Trash2 className="h-3 w-3" /></button>
             </div>
           </div>
         ))}
@@ -928,7 +928,7 @@ function ExperienceManager({
 
   return (
     <div className="space-y-6">
-      <h2 className="font-display text-2xl font-semibold text-white">Experience &amp; Simulations</h2>
+      <h2 className="font-display text-2xl font-semibold text-ink">Experience &amp; Simulations</h2>
       <form onSubmit={submit} className="glass-panel grid grid-cols-1 gap-4 p-6 sm:grid-cols-2">
         <div><label className={labelCls}>Title</label><input className={inputCls} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} required /></div>
         <div><label className={labelCls}>Organization</label><input className={inputCls} value={form.organization} onChange={(e) => setForm({ ...form, organization: e.target.value })} required /></div>
@@ -947,8 +947,8 @@ function ExperienceManager({
         <div className="sm:col-span-2"><label className={labelCls}>Description</label><textarea rows={2} className={inputCls} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} required /></div>
         <div className="sm:col-span-2"><label className={labelCls}>Highlights (one per line)</label><textarea rows={2} className={inputCls} value={form.highlightsText} onChange={(e) => setForm({ ...form, highlightsText: e.target.value })} /></div>
         <div className="sm:col-span-2 flex gap-2">
-          <button type="submit" className="bg-zinc-100 px-5 py-2 font-mono text-xs uppercase tracking-[0.14em] text-obsidian-950 hover:bg-sky-200">{editingId ? 'Update' : 'Add Entry'}</button>
-          {editingId && <button type="button" onClick={() => { setEditingId(null); setForm(empty); }} className="border border-white/20 px-4 py-2 font-mono text-xs uppercase text-zinc-300">Cancel</button>}
+          <button type="submit" className="bg-ink text-surface hover:bg-btnHover px-5 py-2 font-mono text-xs uppercase tracking-[0.14em] text-surface hover:bg-sky-200">{editingId ? 'Update' : 'Add Entry'}</button>
+          {editingId && <button type="button" onClick={() => { setEditingId(null); setForm(empty); }} className="border border-rule px-4 py-2 font-mono text-xs uppercase text-zinc-300">Cancel</button>}
         </div>
       </form>
 
@@ -957,12 +957,12 @@ function ExperienceManager({
           <div key={exp.id} className="glass-panel flex items-center justify-between gap-4 p-5">
             <div>
               <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-amber-400">{exp.type}</span>
-              <h3 className="font-display text-lg text-white">{exp.title}</h3>
+              <h3 className="font-display text-lg text-ink">{exp.title}</h3>
               <p className="text-xs text-zinc-400">{exp.organization}</p>
             </div>
             <div className="flex gap-2">
-              <button type="button" onClick={() => { setEditingId(exp.id); setForm({ title: exp.title, organization: exp.organization, type: exp.type, location: exp.location ?? '', startDate: exp.startDate ?? '', endDate: exp.endDate ?? '', isCurrent: exp.isCurrent, description: exp.description, highlightsText: exp.highlights.join('\n'), credentialUrl: exp.credentialUrl ?? '', sortOrder: exp.sortOrder }); }} className="border border-white/[0.12] p-2 text-zinc-300"><Pencil className="h-3.5 w-3.5" /></button>
-              <button type="button" onClick={async () => { if (confirm('Delete entry?')) { await apiFetch(`/api/admin/experiences/${exp.id}`, { method: 'DELETE' }); await onChange(); } }} className="border border-white/[0.12] p-2 text-zinc-400 hover:text-red-300"><Trash2 className="h-3.5 w-3.5" /></button>
+              <button type="button" onClick={() => { setEditingId(exp.id); setForm({ title: exp.title, organization: exp.organization, type: exp.type, location: exp.location ?? '', startDate: exp.startDate ?? '', endDate: exp.endDate ?? '', isCurrent: exp.isCurrent, description: exp.description, highlightsText: exp.highlights.join('\n'), credentialUrl: exp.credentialUrl ?? '', sortOrder: exp.sortOrder }); }} className="border border-rule p-2 text-zinc-300"><Pencil className="h-3.5 w-3.5" /></button>
+              <button type="button" onClick={async () => { if (confirm('Delete entry?')) { await apiFetch(`/api/admin/experiences/${exp.id}`, { method: 'DELETE' }); await onChange(); } }} className="border border-rule p-2 text-zinc-400 hover:text-red-300"><Trash2 className="h-3.5 w-3.5" /></button>
             </div>
           </div>
         ))}
@@ -1006,7 +1006,7 @@ function EducationManager({
 
   return (
     <div className="space-y-6">
-      <h2 className="font-display text-2xl font-semibold text-white">Education</h2>
+      <h2 className="font-display text-2xl font-semibold text-ink">Education</h2>
       <form onSubmit={submit} className="glass-panel grid grid-cols-1 gap-4 p-6 sm:grid-cols-2">
         <div><label className={labelCls}>Degree</label><input className={inputCls} value={form.degree} onChange={(e) => setForm({ ...form, degree: e.target.value })} required /></div>
         <div><label className={labelCls}>Institution</label><input className={inputCls} value={form.institution} onChange={(e) => setForm({ ...form, institution: e.target.value })} required /></div>
@@ -1016,19 +1016,19 @@ function EducationManager({
         <div><label className={labelCls}>End Date</label><input className={inputCls} value={form.endDate} onChange={(e) => setForm({ ...form, endDate: e.target.value })} /></div>
         <div className="sm:col-span-2"><label className={labelCls}>Description</label><textarea rows={2} className={inputCls} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></div>
         <div className="sm:col-span-2"><label className={labelCls}>Highlights (one per line)</label><textarea rows={2} className={inputCls} value={form.highlightsText} onChange={(e) => setForm({ ...form, highlightsText: e.target.value })} /></div>
-        <div className="sm:col-span-2"><button type="submit" className="bg-zinc-100 px-5 py-2 font-mono text-xs uppercase tracking-[0.14em] text-obsidian-950 hover:bg-sky-200">{editingId ? 'Update' : 'Add Education'}</button></div>
+        <div className="sm:col-span-2"><button type="submit" className="bg-ink text-surface hover:bg-btnHover px-5 py-2 font-mono text-xs uppercase tracking-[0.14em] text-surface hover:bg-sky-200">{editingId ? 'Update' : 'Add Education'}</button></div>
       </form>
 
       <div className="space-y-3">
         {education.map((edu) => (
           <div key={edu.id} className="glass-panel flex items-center justify-between gap-4 p-5">
             <div>
-              <h3 className="font-display text-lg text-white">{edu.degree}</h3>
+              <h3 className="font-display text-lg text-ink">{edu.degree}</h3>
               <p className="text-xs text-zinc-400">{edu.institution} {edu.score ? `• ${edu.score}` : ''}</p>
             </div>
             <div className="flex gap-2">
-              <button type="button" onClick={() => { setEditingId(edu.id); setForm({ degree: edu.degree, institution: edu.institution, fieldOfStudy: edu.fieldOfStudy ?? '', score: edu.score ?? '', startDate: edu.startDate ?? '', endDate: edu.endDate ?? '', description: edu.description ?? '', highlightsText: edu.highlights.join('\n'), sortOrder: edu.sortOrder }); }} className="border border-white/[0.12] p-2 text-zinc-300"><Pencil className="h-3.5 w-3.5" /></button>
-              <button type="button" onClick={async () => { if (confirm('Delete education entry?')) { await apiFetch(`/api/admin/education/${edu.id}`, { method: 'DELETE' }); await onChange(); } }} className="border border-white/[0.12] p-2 text-zinc-400 hover:text-red-300"><Trash2 className="h-3.5 w-3.5" /></button>
+              <button type="button" onClick={() => { setEditingId(edu.id); setForm({ degree: edu.degree, institution: edu.institution, fieldOfStudy: edu.fieldOfStudy ?? '', score: edu.score ?? '', startDate: edu.startDate ?? '', endDate: edu.endDate ?? '', description: edu.description ?? '', highlightsText: edu.highlights.join('\n'), sortOrder: edu.sortOrder }); }} className="border border-rule p-2 text-zinc-300"><Pencil className="h-3.5 w-3.5" /></button>
+              <button type="button" onClick={async () => { if (confirm('Delete education entry?')) { await apiFetch(`/api/admin/education/${edu.id}`, { method: 'DELETE' }); await onChange(); } }} className="border border-rule p-2 text-zinc-400 hover:text-red-300"><Trash2 className="h-3.5 w-3.5" /></button>
             </div>
           </div>
         ))}
@@ -1095,7 +1095,7 @@ function CertificationsManager({
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="font-display text-2xl font-semibold text-white">Certifications</h2>
+        <h2 className="font-display text-2xl font-semibold text-ink">Certifications</h2>
         <p className="mt-1 text-xs text-zinc-400">
           Add verified certifications and Forage simulations. Link uploaded certificate PDFs/images
           from the Documents Vault and toggle public approval.
@@ -1191,7 +1191,7 @@ function CertificationsManager({
         <div className="flex gap-2 sm:col-span-2">
           <button
             type="submit"
-            className="bg-zinc-100 px-5 py-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-obsidian-950 hover:bg-sky-200"
+            className="bg-ink text-surface hover:bg-btnHover px-5 py-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-surface hover:bg-sky-200"
           >
             {editingId ? 'Update Certification' : 'Add Certification'}
           </button>
@@ -1202,7 +1202,7 @@ function CertificationsManager({
                 setEditingId(null);
                 setForm(empty);
               }}
-              className="border border-white/20 px-4 py-2 font-mono text-xs uppercase text-zinc-300"
+              className="border border-rule px-4 py-2 font-mono text-xs uppercase text-zinc-300"
             >
               Cancel
             </button>
@@ -1218,7 +1218,7 @@ function CertificationsManager({
             <div key={c.id} className="glass-panel flex flex-wrap items-center justify-between gap-4 p-5">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="font-display text-base text-white">{c.title}</h3>
+                  <h3 className="font-display text-base text-ink">{c.title}</h3>
                   <span className="border border-amber-400/25 bg-amber-400/[0.06] px-2 py-0.5 font-mono text-[9px] uppercase text-amber-300">
                     {c.category || 'Other'}
                   </span>
@@ -1264,7 +1264,7 @@ function CertificationsManager({
                       sortOrder: c.sortOrder,
                     });
                   }}
-                  className="border border-white/[0.12] p-2 text-zinc-300"
+                  className="border border-rule p-2 text-zinc-300"
                 >
                   <Pencil className="h-3.5 w-3.5" />
                 </button>
@@ -1276,7 +1276,7 @@ function CertificationsManager({
                       await onChange();
                     }
                   }}
-                  className="border border-white/[0.12] p-2 text-zinc-400 hover:text-red-300"
+                  className="border border-rule p-2 text-zinc-400 hover:text-red-300"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
@@ -1312,7 +1312,7 @@ function MessagesManager({
 
   return (
     <div className="space-y-4">
-      <h2 className="font-display text-2xl font-semibold text-white">Contact Submissions</h2>
+      <h2 className="font-display text-2xl font-semibold text-ink">Contact Submissions</h2>
       {messages.length === 0 ? (
         <div className="glass-panel p-8 text-sm text-zinc-500">No contact messages yet.</div>
       ) : (
@@ -1322,7 +1322,7 @@ function MessagesManager({
               <div>
                 <div className="flex items-center gap-2">
                   {!m.isRead && <span className="h-2 w-2 bg-amber-400" />}
-                  <h3 className="font-display text-lg text-white">{m.name}</h3>
+                  <h3 className="font-display text-lg text-ink">{m.name}</h3>
                   <span className="font-mono text-xs text-zinc-400">&lt;{m.email}&gt;</span>
                 </div>
                 {m.subject && <p className="mt-1 font-mono text-xs text-sky-300">{m.subject}</p>}
@@ -1332,10 +1332,10 @@ function MessagesManager({
                 </p>
               </div>
               <div className="flex gap-2">
-                <button type="button" onClick={() => toggleRead(m)} className="inline-flex items-center gap-1 border border-white/[0.14] px-3 py-1.5 font-mono text-[10px] uppercase text-zinc-300 hover:border-white/40">
+                <button type="button" onClick={() => toggleRead(m)} className="inline-flex items-center gap-1 border border-rule px-3 py-1.5 font-mono text-[10px] uppercase text-zinc-300 hover:border-rule">
                   <Check className="h-3 w-3" /> {m.isRead ? 'Mark Unread' : 'Mark Read'}
                 </button>
-                <button type="button" onClick={async () => { if (confirm('Delete message?')) { await apiFetch(`/api/admin/messages/${m.id}`, { method: 'DELETE' }); await onChange(); } }} className="border border-white/[0.14] p-1.5 text-zinc-400 hover:text-red-300">
+                <button type="button" onClick={async () => { if (confirm('Delete message?')) { await apiFetch(`/api/admin/messages/${m.id}`, { method: 'DELETE' }); await onChange(); } }} className="border border-rule p-1.5 text-zinc-400 hover:text-red-300">
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
               </div>

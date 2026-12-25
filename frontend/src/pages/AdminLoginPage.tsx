@@ -34,25 +34,25 @@ export function AdminLoginPage() {
   };
 
   return (
-    <div className="hairline-grid flex min-h-screen flex-col items-center justify-center bg-paper px-5 py-12">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-frame px-5 py-12">
       <div className="w-full max-w-md">
         <Link
           to="/"
-          className="mb-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-muted transition-colors hover:text-ink"
+          className="mb-6 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-neutral-400 transition-colors hover:text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to Portfolio
         </Link>
 
-        <div className="editorial-card p-8 shadow-editorial sm:p-10">
+        <div className="border border-neutral-800 bg-surface p-8 sm:p-10">
           <div className="mb-6 flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center border border-accent/40 bg-accent/10 text-accent">
+            <div className="flex h-9 w-9 items-center justify-center bg-ink text-surface">
               <Lock className="h-4 w-4" />
             </div>
             <div>
-              <h1 className="font-display text-2xl font-semibold text-ink">Admin Console</h1>
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-                Editorial Portfolio CMS
+              <h1 className="font-display text-2xl font-bold text-ink">Admin Console</h1>
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-subtle">
+                Monochrome Editorial CMS
               </p>
             </div>
           </div>
@@ -61,7 +61,7 @@ export function AdminLoginPage() {
             <div>
               <label
                 htmlFor="admin-email"
-                className="mb-2 block font-mono text-[11px] uppercase tracking-[0.16em] text-muted"
+                className="mb-2 block font-mono text-[10px] uppercase tracking-[0.16em] text-subtle"
               >
                 Admin Email
               </label>
@@ -73,14 +73,14 @@ export function AdminLoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@example.com"
-                className="w-full border border-rule bg-surface px-4 py-3 text-sm text-ink outline-none focus:border-slateEd"
+                className="w-full border border-rule bg-surface px-4 py-3 text-sm text-ink outline-none focus:border-ink"
               />
             </div>
 
             <div>
               <label
                 htmlFor="admin-password"
-                className="mb-2 block font-mono text-[11px] uppercase tracking-[0.16em] text-muted"
+                className="mb-2 block font-mono text-[10px] uppercase tracking-[0.16em] text-subtle"
               >
                 Password
               </label>
@@ -92,12 +92,12 @@ export function AdminLoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full border border-rule bg-surface px-4 py-3 text-sm text-ink outline-none focus:border-slateEd"
+                className="w-full border border-rule bg-surface px-4 py-3 text-sm text-ink outline-none focus:border-ink"
               />
             </div>
 
             {error && (
-              <div className="border border-red-300/40 bg-red-300/10 px-4 py-3 text-xs text-red-200">
+              <div className="border border-ink bg-paper px-4 py-3 text-xs text-ink">
                 {error}
               </div>
             )}
@@ -105,14 +105,14 @@ export function AdminLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="btn-editorial-primary flex w-full items-center justify-center gap-2 px-5 py-3 font-mono text-xs font-medium uppercase tracking-[0.16em] disabled:opacity-60"
+              className="btn-editorial-primary flex w-full items-center justify-center gap-2 px-5 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.16em] disabled:opacity-60"
             >
               {loading ? 'Signing In...' : 'Sign In'}
             </button>
           </form>
 
-          <div className="mt-6 flex items-center gap-2 border-t border-rule pt-5 font-mono text-[10px] text-muted">
-            <ShieldCheck className="h-3.5 w-3.5 text-emerald-300" />
+          <div className="mt-6 flex items-center gap-2 border-t border-rule pt-5 font-mono text-[10px] text-subtle">
+            <ShieldCheck className="h-3.5 w-3.5 text-ink" />
             Protected by bcrypt hashing, JWT cookies &amp; Zod validation.
           </div>
         </div>

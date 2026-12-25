@@ -9,7 +9,7 @@ import type {
 } from '../../types/portfolio';
 
 const inputCls =
-  'w-full border border-white/[0.12] bg-obsidian-950/80 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 outline-none focus:border-sky-300/70';
+  'w-full border border-rule bg-obsidian-950/80 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 outline-none focus:border-sky-300/70';
 const labelCls = 'mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400';
 
 interface AcademicRecordsManagerProps {
@@ -172,7 +172,7 @@ export function AcademicRecordsManager({
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="font-display text-2xl font-semibold text-white">
+        <h2 className="font-display text-2xl font-semibold text-ink">
           Academic Records &amp; Privacy Controls
         </h2>
         <p className="mt-1 text-xs text-zinc-400">
@@ -231,7 +231,7 @@ export function AcademicRecordsManager({
           <button
             type="submit"
             disabled={savingSummary}
-            className="bg-zinc-100 px-5 py-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-obsidian-950 hover:bg-amber-300 disabled:opacity-60"
+            className="bg-ink text-surface hover:bg-btnHover px-5 py-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-surface hover:bg-amber-300 disabled:opacity-60"
           >
             {savingSummary ? 'Saving...' : 'Update Academic Summary'}
           </button>
@@ -366,7 +366,7 @@ export function AcademicRecordsManager({
         </div>
 
         {/* Subject-wise Marks Builder */}
-        <div className="border border-white/[0.08] bg-obsidian-950/40 p-4 sm:col-span-2">
+        <div className="border border-rule bg-obsidian-950/40 p-4 sm:col-span-2">
           <div className="mb-3 flex items-center justify-between gap-2">
             <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-300">
               Subject-wise Marks (optional — only add verified marks)
@@ -374,7 +374,7 @@ export function AcademicRecordsManager({
             <button
               type="button"
               onClick={addSubjectRow}
-              className="inline-flex items-center gap-1 border border-white/[0.14] px-2.5 py-1 font-mono text-[10px] uppercase text-sky-300 hover:border-sky-300/60"
+              className="inline-flex items-center gap-1 border border-rule px-2.5 py-1 font-mono text-[10px] uppercase text-sky-300 hover:border-sky-300/60"
             >
               <Plus className="h-3 w-3" /> Add Subject
             </button>
@@ -387,7 +387,7 @@ export function AcademicRecordsManager({
               {subjects.map((sub, idx) => (
                 <div
                   key={idx}
-                  className="grid grid-cols-2 gap-2 border border-white/[0.06] bg-white/[0.02] p-2.5 sm:grid-cols-12"
+                  className="grid grid-cols-2 gap-2 border border-rule bg-paper p-2.5 sm:grid-cols-12"
                 >
                   <input
                     className={`${inputCls} col-span-2 sm:col-span-4`}
@@ -422,7 +422,7 @@ export function AcademicRecordsManager({
                   <button
                     type="button"
                     onClick={() => removeSubject(idx)}
-                    className="flex items-center justify-center border border-white/[0.12] p-2 text-zinc-400 hover:text-red-300 sm:col-span-1"
+                    className="flex items-center justify-center border border-rule p-2 text-zinc-400 hover:text-red-300 sm:col-span-1"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -457,7 +457,7 @@ export function AcademicRecordsManager({
         <div className="flex gap-2 sm:col-span-2">
           <button
             type="submit"
-            className="bg-zinc-100 px-5 py-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-obsidian-950 hover:bg-sky-200"
+            className="bg-ink text-surface hover:bg-btnHover px-5 py-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-surface hover:bg-sky-200"
           >
             {editingId ? 'Update Semester Record' : 'Add Semester Record'}
           </button>
@@ -465,7 +465,7 @@ export function AcademicRecordsManager({
             <button
               type="button"
               onClick={resetForm}
-              className="border border-white/20 px-4 py-2 font-mono text-xs uppercase text-zinc-300"
+              className="border border-rule px-4 py-2 font-mono text-xs uppercase text-zinc-300"
             >
               Cancel
             </button>
@@ -488,7 +488,7 @@ export function AcademicRecordsManager({
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-mono text-[10px] text-sky-300">S{r.semesterNumber}</span>
-                  <h4 className="font-display text-base font-medium text-white">
+                  <h4 className="font-display text-base font-medium text-ink">
                     {r.semesterLabel}
                   </h4>
                   {r.sgpa && (
@@ -525,7 +525,7 @@ export function AcademicRecordsManager({
                 <button
                   type="button"
                   onClick={() => startEdit(r)}
-                  className="border border-white/[0.12] p-2 text-zinc-300 hover:border-white/40"
+                  className="border border-rule p-2 text-zinc-300 hover:border-rule"
                 >
                   <Pencil className="h-3.5 w-3.5" />
                 </button>
@@ -538,7 +538,7 @@ export function AcademicRecordsManager({
                       await onChange();
                     }
                   }}
-                  className="border border-white/[0.12] p-2 text-zinc-400 hover:text-red-300"
+                  className="border border-rule p-2 text-zinc-400 hover:text-red-300"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
