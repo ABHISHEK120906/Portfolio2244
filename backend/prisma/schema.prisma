@@ -1,0 +1,240 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum SkillWorld {
+  FULL_STACK
+  DATA_ANALYTICS
+}
+
+enum ProjectWorld {
+  FULL_STACK
+  DATA_ANALYTICS
+  HYBRID
+}
+
+enum ExperienceType {
+  WORK_EXPERIENCE
+  INTERNSHIP
+  VIRTUAL_SIMULATION
+  ACHIEVEMENT
+}
+
+enum DocumentType {
+  CERTIFICATE
+  MARKSHEET
+  OTHER
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Profile {
+  id                 String   @id @default("primary")
+  fullName           String
+  title              String
+  tagline            String
+  aboutText          String   @db.Text
+  aboutSecondary     String?  @db.Text
+  technicalInterests String[]
+  professionalGoals  String?  @db.Text
+  availabilityStatus String
+  isAvailable        Boolean  @default(true)
+  email              String?
+  phone              String?
+  location           String?
+  college            String
+  degree             String
+  sgpa               String?
+  cgpa               String?
+  graduationInfo     String?
+  linkedinUrl        String?
+  githubUrl          String?
+  githubUsername     String?
+  avatarUrl          String?
+  resumeUrl          String?
+  updatedAt          DateTime @updatedAt
+}
+
+model Skill {
+  id          String     @id @default(cuid())
+  name        String
+  world       SkillWorld
+  category    String
+  description String?
+  sortOrder   Int        @default(0)
+  projects    Project[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@unique([name, world])
+  @@index([world, sortOrder])
+}
+
+model Project {
+  id              String       @id @default(cuid())
+  slug            String       @unique
+  title           String
+  subtitle        String?
+  description     String       @db.Text
+  longDescription String?      @db.Text
+  world           ProjectWorld
+  featured        Boolean      @default(false)
+  status          String       @default("Completed")
+  imageUrl        String?
+  githubUrl       String?
+  liveUrl         String?
+  technologies    String[]
+  features        String[]
+  sortOrder       Int          @default(0)
+  skills          Skill[]
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  @@index([featured, sortOrder])
+  @@index([world])
+}
+
+model Experience {
+  id            String         @id @default(cuid())
+  title         String
+  organization  String
+  type          ExperienceType
+  location      String?
+  startDate     String?
+  endDate       String?
+  isCurrent     Boolean        @default(false)
+  description   String         @db.Text
+  highlights    String[]
+  credentialUrl String?
+  sortOrder     Int            @default(0)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  @@index([type, sortOrder])
+}
+
+model Education {
+  id           String   @id @default(cuid())
+  degree       String
+  institution  String
+  fieldOfStudy String?
+  score        String?
+  startDate    String?
+  endDate      String?
+  description  String?  @db.Text
+  highlights   String[]
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([sortOrder])
+}
+
+model Certification {
+  id            String    @id @default(cuid())
+  title         String
+  issuer        String
+  issueDate     String?
+  credentialId  String?
+  credentialUrl String?
+  category      String?   @default("Other")
+  description   String?   @db.Text
+  documentId    String?
+  document      Document? @relation(fields: [documentId], references: [id], onDelete: SetNull)
+  isApproved    Boolean   @default(false)
+  sortOrder     Int       @default(0)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([sortOrder])
+  @@index([isApproved, category])
+}
+
+model Document {
+  id              String           @id @default(cuid())
+  title           String
+  description     String?          @db.Text
+  docType         DocumentType     @default(CERTIFICATE)
+  category        String?          @default("Other")
+  originalName    String
+  storageKey      String           @unique
+  storageProvider String           @default("local")
+  externalUrl     String?
+  mimeType        String
+  sizeBytes       Int
+  isApproved      Boolean          @default(false)
+  sortOrder       Int              @default(0)
+  certifications  Certification[]
+  academicRecords AcademicRecord[]
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  @@index([docType, isApproved])
+  @@index([category])
+}
+
+model AcademicRecord {
+  id              String        @id @default(cuid())
+  semesterLabel   String
+  semesterNumber  Int
+  academicYear    String?
+  sgpa            String?
+  totalMarks      String?
+  resultStatus    String?
+  // Sensitive identifiers - strictly admin-only, NEVER returned on public API routes
+  rollNumber      String?
+  registrationNo  String?
+  dateOfBirth     String?
+  privateNotes    String?       @db.Text
+  isApproved      Boolean       @default(false)
+  showMarksPublic Boolean       @default(false)
+  marksheetDocId  String?
+  marksheetDoc    Document?     @relation(fields: [marksheetDocId], references: [id], onDelete: SetNull)
+  subjects        SubjectMark[]
+  sortOrder       Int           @default(0)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([semesterNumber, sortOrder])
+  @@index([isApproved])
+}
+
+model SubjectMark {
+  id               String         @id @default(cuid())
+  academicRecordId String
+  academicRecord   AcademicRecord @relation(fields: [academicRecordId], references: [id], onDelete: Cascade)
+  subjectName      String
+  subjectCode      String?
+  marksObtained    String?
+  maxMarks         String?
+  grade            String?
+  credits          String?
+  sortOrder        Int            @default(0)
+
+  @@index([academicRecordId, sortOrder])
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String?
+  message   String   @db.Text
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([isRead, createdAt])
+}
