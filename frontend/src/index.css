@@ -3,153 +3,148 @@
 @tailwind utilities;
 
 :root {
-  --color-page-bg: #F7F7F5;
-  --color-content-bg: #FFFFFF;
-  --color-frame: #111111;
-  --color-text-primary: #171717;
-  --color-text-secondary: #666666;
-  --color-text-muted: #999999;
-  --color-border: #E5E5E5;
-  --color-btn-bg: #171717;
-  --color-btn-text: #FFFFFF;
-  --color-btn-hover: #444444;
-  --color-card-bg: #FFFFFF;
-  --color-card-hover: #F2F2F0;
+  --color-bg: #F4F0EA;
+  --color-bg-alt: #E8E2D9;
+  --color-card: #FFFFFF;
+  --color-ink: #252525;
+  --color-muted: #77716B;
+  --color-accent: #E8794F;
+  --color-secondary: #526D82;
+  --color-rule: #D8D1C8;
 }
 
 @layer base {
   html {
-    background-color: var(--color-frame);
-    color: var(--color-text-primary);
+    background-color: var(--color-bg);
+    color: var(--color-ink);
     font-family: 'Inter', system-ui, sans-serif;
     scroll-behavior: smooth;
   }
 
   body {
     overflow-x: hidden;
-    background-color: var(--color-frame);
-    color: var(--color-text-primary);
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    background-image: radial-gradient(rgba(37, 37, 37, 0.03) 1px, transparent 0);
+    background-size: 28px 28px;
   }
 
   ::selection {
-    background-color: var(--color-text-primary);
-    color: var(--color-content-bg);
+    background-color: rgba(232, 121, 79, 0.24);
+    color: var(--color-ink);
   }
 
-  /* Consistent white & off-white alternating light sections */
   main > section:nth-of-type(odd) {
-    background-color: var(--color-content-bg);
-    color: var(--color-text-primary);
+    background-color: var(--color-bg);
+    color: var(--color-ink);
   }
 
   main > section:nth-of-type(even) {
-    background-color: var(--color-page-bg);
-    color: var(--color-text-primary);
+    background-color: var(--color-bg-alt);
+    color: var(--color-ink);
   }
 }
 
-/* Subtle, consistent editorial grid lines */
 .hairline-grid {
   background-image:
-    linear-gradient(to right, var(--color-border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
-  background-size: 96px 96px;
+    linear-gradient(to right, rgba(37, 37, 37, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 37, 37, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
 }
 
 .editorial-card {
-  background-color: var(--color-card-bg);
-  border: 1px solid var(--color-border);
-  transition: border-color 240ms ease, background-color 240ms ease, transform 240ms ease;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-rule);
+  transition: border-color 240ms ease, box-shadow 240ms ease, transform 240ms ease;
 }
 
 .editorial-card:hover {
-  background-color: var(--color-card-hover);
-  border-color: var(--color-text-primary);
+  border-color: rgba(82, 109, 130, 0.65);
+  box-shadow: 0 20px 44px -26px rgba(37, 37, 37, 0.22);
 }
 
 .glass-panel {
-  background-color: var(--color-card-bg);
-  border: 1px solid var(--color-border);
-  transition: border-color 240ms ease, background-color 240ms ease, transform 240ms ease;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-rule);
+  transition: border-color 240ms ease, box-shadow 240ms ease, transform 240ms ease;
 }
 
 .glass-panel-hover:hover {
-  background-color: var(--color-card-hover);
-  border-color: var(--color-text-primary);
+  border-color: var(--color-accent);
+  box-shadow: 0 22px 46px -24px rgba(37, 37, 37, 0.2);
   transform: translateY(-2px);
 }
 
-/* Consistent primary & secondary buttons */
+/* Primary & Secondary Editorial Buttons */
 .btn-editorial-primary {
-  background-color: var(--color-btn-bg);
-  color: var(--color-btn-text);
-  border: 1px solid var(--color-btn-bg);
-  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 200ms ease;
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+  border: 1px solid var(--color-accent);
+  transition: background-color 220ms ease, border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
 }
 
 .btn-editorial-primary:hover {
-  background-color: var(--color-btn-hover);
-  border-color: var(--color-btn-hover);
-  color: var(--color-btn-text);
+  background-color: #D46238;
+  border-color: #D46238;
+  color: #FFFFFF;
   transform: translateY(-1px);
+  box-shadow: 0 10px 24px -12px rgba(232, 121, 79, 0.6);
 }
 
 .btn-editorial-secondary {
-  background-color: var(--color-content-bg);
-  color: var(--color-text-primary);
-  border: 1px solid var(--color-text-primary);
-  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 200ms ease;
+  background-color: #FFFFFF;
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink);
+  transition: background-color 220ms ease, color 220ms ease, transform 220ms ease;
 }
 
 .btn-editorial-secondary:hover {
-  background-color: var(--color-card-hover);
-  color: var(--color-text-primary);
-  border-color: var(--color-btn-hover);
+  background-color: var(--color-ink);
+  color: #FFFFFF;
   transform: translateY(-1px);
 }
 
-/* Strict monochrome styling for profile photograph & editorial plates */
+/* Natural full-color photo styling with subtle hover zoom */
 .editorial-photo {
-  filter: grayscale(100%) contrast(1.06);
-  transition: filter 450ms ease, transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  filter: none;
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .editorial-photo:hover {
-  filter: grayscale(100%) contrast(1.12);
+  transform: scale(1.03);
 }
 
-/* Ensure high-contrast form controls across Contact & Admin */
+/* Warm editorial form controls */
 input,
 textarea,
 select {
-  background-color: var(--color-content-bg) !important;
-  border-color: var(--color-border) !important;
-  color: var(--color-text-primary) !important;
+  background-color: #FFFFFF !important;
+  border-color: var(--color-rule) !important;
+  color: var(--color-ink) !important;
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: var(--color-text-muted) !important;
+  color: #9A938C !important;
 }
 
 input:focus,
 textarea:focus,
 select:focus {
-  border-color: var(--color-text-primary) !important;
+  border-color: var(--color-secondary) !important;
   outline: none;
 }
 
-/* Subtle monochrome scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--color-page-bg);
+  background: var(--color-bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-text-muted);
+  background: #C7BEB3;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-text-primary);
+  background: var(--color-secondary);
 }

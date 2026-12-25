@@ -15,7 +15,8 @@ export function HeroSection({ profile }: HeroSectionProps) {
     offset: ['start start', 'end start'],
   });
 
-  const photoY = useTransform(scrollYProgress, [0, 1], [0, 36]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 48]);
+  const shapeY = useTransform(scrollYProgress, [0, 1], [0, -32]);
 
   const fullName = profile?.fullName || 'Abhishek Mutthalkar';
   const avatarSrc = resolveMediaUrl(profile?.avatarUrl);
@@ -30,163 +31,202 @@ export function HeroSection({ profile }: HeroSectionProps) {
     <section
       id="home"
       ref={sectionRef}
-      className="hairline-grid relative overflow-hidden border-b border-rule bg-surface pt-10 pb-16 sm:pt-14 sm:pb-24"
+      className="relative overflow-hidden border-b border-rule pt-14 pb-20 sm:pt-20 sm:pb-24"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-        {/* Top Metadata Strip */}
+      <div className="hairline-grid pointer-events-none absolute inset-0 opacity-60" />
+
+      <motion.div
+        style={{ y: shapeY }}
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 top-16 h-96 w-96 rounded-full bg-accent/[0.09] blur-3xl"
+      />
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-20 bottom-10 h-80 w-80 rounded-full bg-slateEd/[0.09] blur-3xl"
+      />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
+        {/* Masthead Strip */}
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-rule pb-5 font-mono text-[10px] uppercase tracking-[0.2em] text-subtle"
+          className="mb-10 flex flex-wrap items-center justify-between gap-4 border-y border-rule py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted sm:text-[11px]"
         >
-          <span>Full Stack Developer &nbsp;/&nbsp; Data Analyst</span>
-          <span className="inline-flex items-center gap-2 text-ink">
-            <span className="h-1.5 w-1.5 rounded-full bg-ink" />
+          <span>{fullName}</span>
+          <span className="hidden items-center gap-2 sm:inline-flex">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
             {profile?.availabilityStatus || 'Open to Internships & Collaborations'}
           </span>
-          <span>{profile?.location || 'Chandrapur, India'} &nbsp;•&nbsp; 2026</span>
+          <span>{profile?.location || 'Maharashtra, India'} • ED. 2026</span>
         </motion.div>
 
-        {/* Oversized Black & White Editorial Headline with Integrated Real Photo */}
-        <div className="relative">
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.72, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="font-display text-[clamp(2.85rem,7.8vw,7.4rem)] font-bold leading-[0.94] tracking-[-0.045em] text-ink"
-          >
-            <span className="block">I&rsquo;m Abhishek,</span>
-
-            <span className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-3 sm:mt-2 sm:gap-x-6">
-              <span>I Build</span>
-
-              {/* Real Uploaded Profile Photo positioned creatively inside the typography */}
-              <motion.span
-                style={{ y: photoY }}
-                className="relative inline-block h-[1.15em] w-[1.85em] shrink-0 overflow-hidden border border-ink bg-linen align-middle sm:h-[1.08em] sm:w-[1.95em]"
-              >
-                {avatarSrc ? (
-                  <img
-                    src={avatarSrc}
-                    alt={`${fullName} portrait`}
-                    className="editorial-photo h-full w-full object-cover object-[50%_22%]"
-                  />
-                ) : (
-                  <span className="flex h-full w-full items-center justify-center">
-                    <User className="h-8 w-8 text-muted" />
-                  </span>
-                )}
-              </motion.span>
-
-              <span>Digital</span>
-            </span>
-
-            <span className="mt-1 block sm:mt-2">
-              Experiences <span className="font-normal text-subtle">&amp;</span>
-            </span>
-            <span className="mt-1 block sm:mt-2">Discover Insights.</span>
-          </motion.h1>
-        </div>
-
-        {/* Bottom Asymmetric Editorial Grid: Intro + Actions + Verified Index */}
-        <div className="mt-12 grid grid-cols-1 gap-8 border-t border-rule pt-8 lg:grid-cols-12 lg:items-end">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.24 }}
-            className="lg:col-span-5"
-          >
-            <p className="max-w-md text-sm leading-relaxed text-muted sm:text-[15px]">
-              BCA undergraduate at G. H. Raisoni SkillTech University focused on full-stack web
-              applications, relational databases, and decision-ready data analytics.
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.34 }}
-            className="flex flex-wrap items-center gap-3 lg:col-span-4"
-          >
-            <button
-              type="button"
-              onClick={() => handleScrollTo('projects')}
-              className="btn-editorial-primary inline-flex items-center gap-2 px-6 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.15em]"
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-7">
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.08 }}
+              className="mb-5 inline-flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.2em] text-slateEd"
             >
-              View Work
-              <ArrowDownRight className="h-3.5 w-3.5" />
-            </button>
+              <span className="h-px w-8 bg-accent" />
+              Full Stack Developer <span className="text-accent">|</span> Data Analyst
+            </motion.p>
 
-            {resumeSrc ? (
-              <a
-                href={resumeSrc}
-                download
-                target="_blank"
-                rel="noreferrer"
-                className="btn-editorial-secondary inline-flex items-center gap-2 px-5 py-3 font-mono text-[11px] uppercase tracking-[0.15em]"
-              >
-                <Download className="h-3.5 w-3.5" />
-                Resume
-              </a>
-            ) : (
+            <motion.h1
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.72, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+              className="font-display text-5xl font-semibold leading-[1.02] tracking-editorial text-ink sm:text-6xl lg:text-[4.45rem]"
+            >
+              Building Digital Experiences.{' '}
+              <span className="font-normal italic text-slateEd">
+                Finding Meaning in Data<span className="text-accent">.</span>
+              </span>
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.24 }}
+              className="mt-7 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
+            >
+              I&rsquo;m {fullName}, a BCA undergraduate at G. H. Raisoni SkillTech University who
+              enjoys engineering practical web applications, designing relational databases, and
+              turning raw datasets into clear, decision-ready insights.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.34 }}
+              className="mt-9 flex flex-wrap items-center gap-3.5"
+            >
               <button
                 type="button"
-                onClick={() => handleScrollTo('resume')}
-                className="btn-editorial-secondary inline-flex items-center gap-2 px-5 py-3 font-mono text-[11px] uppercase tracking-[0.15em]"
+                onClick={() => handleScrollTo('projects')}
+                className="btn-editorial-primary group inline-flex items-center gap-2.5 px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.16em]"
               >
-                <Download className="h-3.5 w-3.5" />
-                Resume
+                View My Work
+                <ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
               </button>
-            )}
 
-            {profile?.githubUrl && (
-              <a
-                href={profile.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub"
-                className="inline-flex h-[42px] w-[42px] items-center justify-center border border-rule text-ink transition-colors hover:border-ink hover:bg-ink hover:text-surface"
-              >
-                <Github className="h-4 w-4" />
-              </a>
-            )}
-            {profile?.linkedinUrl && (
-              <a
-                href={profile.linkedinUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-                className="inline-flex h-[42px] w-[42px] items-center justify-center border border-rule text-ink transition-colors hover:border-ink hover:bg-ink hover:text-surface"
-              >
-                <Linkedin className="h-4 w-4" />
-              </a>
-            )}
-          </motion.div>
+              {resumeSrc ? (
+                <a
+                  href={resumeSrc}
+                  download
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-editorial-secondary inline-flex items-center gap-2.5 px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.16em]"
+                >
+                  <Download className="h-4 w-4" />
+                  Download Resume
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => handleScrollTo('resume')}
+                  className="btn-editorial-secondary inline-flex items-center gap-2.5 px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.16em]"
+                >
+                  <Download className="h-4 w-4" />
+                  Download Resume
+                </button>
+              )}
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.44 }}
+              className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-rule pt-6"
+            >
+              <div className="flex items-center gap-6 font-mono text-xs text-muted">
+                <div>
+                  <span className="block text-[10px] uppercase tracking-[0.18em]">SGPA</span>
+                  <span className="mt-0.5 block font-display text-xl font-semibold text-ink">
+                    {profile?.sgpa || '9.96'}
+                  </span>
+                </div>
+                <span className="h-8 w-px bg-rule" />
+                <div>
+                  <span className="block text-[10px] uppercase tracking-[0.18em]">CGPA</span>
+                  <span className="mt-0.5 block font-display text-xl font-semibold text-ink">
+                    {profile?.cgpa || '9.50'}
+                  </span>
+                </div>
+                <span className="h-8 w-px bg-rule" />
+                <div>
+                  <span className="block text-[10px] uppercase tracking-[0.18em]">Degree</span>
+                  <span className="mt-0.5 block font-display text-xl font-semibold text-ink">
+                    BCA
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 sm:ml-auto">
+                {profile?.githubUrl && (
+                  <a
+                    href={profile.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="GitHub"
+                    className="inline-flex h-10 w-10 items-center justify-center border border-rule bg-surface text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper"
+                  >
+                    <Github className="h-4 w-4" />
+                  </a>
+                )}
+                {profile?.linkedinUrl && (
+                  <a
+                    href={profile.linkedinUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="LinkedIn"
+                    className="inline-flex h-10 w-10 items-center justify-center border border-rule bg-surface text-ink transition-colors hover:border-slateEd hover:bg-slateEd hover:text-white"
+                  >
+                    <Linkedin className="h-4 w-4" />
+                  </a>
+                )}
+              </div>
+            </motion.div>
+          </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.42 }}
-            className="flex items-center justify-between gap-6 border-t border-rule pt-5 font-mono lg:col-span-3 lg:justify-end lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0"
+            style={{ y: portraitY }}
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="relative flex justify-center lg:col-span-5 lg:justify-end"
           >
-            <div>
-              <span className="block text-[9px] uppercase tracking-[0.18em] text-subtle">SGPA</span>
-              <span className="mt-0.5 block font-display text-2xl font-bold text-ink">
-                {profile?.sgpa || '9.96'}
-              </span>
-            </div>
-            <span className="h-7 w-px bg-rule" />
-            <div>
-              <span className="block text-[9px] uppercase tracking-[0.18em] text-subtle">CGPA</span>
-              <span className="mt-0.5 block font-display text-2xl font-bold text-ink">
-                {profile?.cgpa || '9.50'}
-              </span>
-            </div>
-            <span className="h-7 w-px bg-rule" />
-            <div>
-              <span className="block text-[9px] uppercase tracking-[0.18em] text-subtle">DEG</span>
-              <span className="mt-0.5 block font-display text-2xl font-bold text-ink">BCA</span>
+            <div className="relative w-full max-w-[390px]">
+              <div
+                aria-hidden="true"
+                className="absolute -left-4 -top-4 h-full w-full border border-slateEd/35"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute -bottom-4 -right-4 h-28 w-28 bg-accent/20"
+              />
+
+              <figure className="editorial-card relative overflow-hidden bg-surface p-3 shadow-editorial">
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-linen">
+                  {avatarSrc ? (
+                    <img
+                      src={avatarSrc}
+                      alt={`${fullName} portrait`}
+                      className="editorial-photo h-full w-full object-cover object-top"
+                    />
+                  ) : (
+                    <div className="flex h-full flex-col items-center justify-center p-8 text-center">
+                      <User className="h-12 w-12 text-muted" />
+                    </div>
+                  )}
+                </div>
+
+                <figcaption className="flex items-center justify-between px-1 pt-3 pb-1 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+                  <span>FIG. 01 — PORTRAIT</span>
+                  <span className="text-accent">BCA &rsquo;27</span>
+                </figcaption>
+              </figure>
             </div>
           </motion.div>
         </div>

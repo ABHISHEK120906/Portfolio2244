@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { Lock, Menu, X } from 'lucide-react';
+import { Menu, X, Lock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const NAV_ITEMS = [
@@ -23,8 +23,8 @@ export function Navbar() {
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 200,
-    damping: 32,
+    stiffness: 180,
+    damping: 30,
     restDelta: 0.001,
   });
 
@@ -38,9 +38,7 @@ export function Navbar() {
         const visible = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target?.id) {
-          setActiveId(visible[0].target.id);
-        }
+        if (visible[0]?.target?.id) setActiveId(visible[0].target.id);
       },
       { rootMargin: '-32% 0px -56% 0px', threshold: [0.08, 0.3, 0.6] }
     );
@@ -64,29 +62,32 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b border-rule transition-colors duration-200 ${
-        scrolled ? 'bg-surface/95 backdrop-blur-md' : 'bg-surface'
+      className={`sticky top-0 z-50 border-b transition-all duration-300 ${
+        scrolled
+          ? 'border-rule bg-paper/95 backdrop-blur-md shadow-editorialSoft'
+          : 'border-rule/70 bg-paper/85 backdrop-blur-sm'
       }`}
     >
-      {/* Thin black reading progress rule */}
       <motion.div
         style={{ scaleX }}
-        className="absolute inset-x-0 top-0 h-[2px] origin-left bg-ink"
+        className="absolute inset-x-0 top-0 h-[2px] origin-left bg-accent"
       />
 
-      <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
         <a
           href="#home"
           onClick={(e) => {
             e.preventDefault();
             handleNavClick('home');
           }}
-          className="flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-ink"
+          className="group flex items-center gap-3"
         >
-          <span className="inline-flex h-6 w-6 items-center justify-center bg-ink text-[10px] font-semibold text-surface">
-            AM
+          <span className="flex h-8 w-8 items-center justify-center bg-ink font-display text-sm font-semibold italic text-paper transition-colors group-hover:bg-accent">
+            A
           </span>
-          <span className="hidden sm:inline">Abhishek Mutthalkar</span>
+          <span className="hidden font-display text-sm font-semibold tracking-tight text-ink sm:inline">
+            Abhishek<span className="text-accent">.</span>
+          </span>
         </a>
 
         <nav className="hidden items-center gap-0.5 lg:flex xl:gap-1" aria-label="Primary navigation">
@@ -100,16 +101,16 @@ export function Navbar() {
                   e.preventDefault();
                   handleNavClick(item.id);
                 }}
-                className={`relative whitespace-nowrap px-2 py-1 font-mono text-[10px] uppercase tracking-[0.11em] transition-colors xl:px-2.5 ${
-                  isActive ? 'font-medium text-ink' : 'text-subtle hover:text-ink'
+                className={`relative whitespace-nowrap px-2 py-1.5 font-mono text-[10px] uppercase tracking-[0.11em] transition-colors xl:px-2.5 xl:text-[11px] xl:tracking-[0.13em] ${
+                  isActive ? 'font-medium text-ink' : 'text-muted hover:text-ink'
                 }`}
               >
                 {item.label}
                 {isActive && (
                   <motion.span
-                    layoutId="bw-nav-underline"
-                    transition={{ type: 'spring', stiffness: 400, damping: 34 }}
-                    className="absolute inset-x-2 -bottom-[17px] h-[2px] bg-ink"
+                    layoutId="editorial-nav-underline"
+                    transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                    className="absolute inset-x-2 -bottom-px h-[2px] bg-accent"
                   />
                 )}
               </a>
@@ -117,11 +118,11 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <Link
             to="/admin"
             title="Admin Dashboard"
-            className="hidden items-center gap-1.5 border border-rule px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted transition-colors hover:border-ink hover:bg-ink hover:text-surface sm:inline-flex"
+            className="hidden items-center gap-1.5 border border-rule bg-surface px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted transition-colors hover:border-ink hover:text-ink sm:inline-flex"
           >
             <Lock className="h-3 w-3" />
             Admin
@@ -130,7 +131,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-8 w-8 items-center justify-center border border-rule text-ink lg:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center border border-rule bg-surface text-ink lg:hidden"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >
@@ -140,8 +141,8 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-rule bg-surface lg:hidden">
-          <nav className="grid grid-cols-2 gap-1 px-5 py-4" aria-label="Mobile navigation">
+        <div className="border-t border-rule bg-paper shadow-editorial lg:hidden">
+          <nav className="mx-auto grid max-w-7xl grid-cols-2 gap-1.5 px-5 py-4" aria-label="Mobile navigation">
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id;
               return (
@@ -152,10 +153,10 @@ export function Navbar() {
                     e.preventDefault();
                     handleNavClick(item.id);
                   }}
-                  className={`border-l-2 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.12em] ${
+                  className={`border-l-2 px-3 py-2.5 font-mono text-xs uppercase tracking-[0.12em] ${
                     isActive
-                      ? 'border-ink bg-paper font-medium text-ink'
-                      : 'border-rule text-muted hover:text-ink'
+                      ? 'border-accent bg-surface font-medium text-ink'
+                      : 'border-rule text-muted hover:border-slateEd hover:text-ink'
                   }`}
                 >
                   {item.label}
@@ -165,7 +166,7 @@ export function Navbar() {
             <Link
               to="/admin"
               onClick={() => setMobileOpen(false)}
-              className="col-span-2 mt-2 inline-flex items-center justify-center gap-2 bg-ink px-3 py-2.5 font-mono text-[11px] uppercase tracking-[0.15em] text-surface"
+              className="col-span-2 mt-2 inline-flex items-center justify-center gap-2 bg-ink px-3 py-2.5 font-mono text-xs uppercase tracking-[0.15em] text-paper"
             >
               <Lock className="h-3.5 w-3.5" />
               Admin Portal

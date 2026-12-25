@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
 import { Calendar, ExternalLink, Eye, FileText, Laptop2 } from 'lucide-react';
 import { SectionHeader } from '../ui/SectionHeader';
 import { Reveal } from '../ui/Reveal';
@@ -33,19 +34,20 @@ export function JobSimulationsSection({ simulations }: JobSimulationsSectionProp
   }, [simulations]);
 
   return (
-    <section id="simulations" className="hairline-grid relative border-b border-rule py-20 sm:py-28">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+    <section id="simulations" className="relative border-b border-rule py-24 sm:py-32">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
           <SectionHeader
             index="05"
-            eyebrow="Job Simulations"
-            title="Forage Virtual Job Simulations."
-            description="Self-paced industry simulations completed with global organizations — strictly separated from employment and internships."
+            eyebrow="Virtual Experience"
+            title="Forage Job Simulations"
+            description="Self-paced industry job simulations completed with global organizations — presented separately from employment and internships."
+            accent="dev"
           />
         </Reveal>
 
-        <Reveal delay={0.04} className="mb-10">
-          <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter simulations">
+        <Reveal delay={0.05} className="mb-12">
+          <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter simulations">
             {FILTER_OPTIONS.map((cat) => {
               const count = categoryCounts.get(cat) ?? 0;
               if (cat !== 'All' && count === 0) return null;
@@ -57,14 +59,20 @@ export function JobSimulationsSection({ simulations }: JobSimulationsSectionProp
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveCategory(cat)}
-                  className={`inline-flex items-center gap-2 border px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.13em] transition-colors ${
+                  className={`inline-flex items-center gap-2 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors ${
                     isActive
-                      ? 'border-ink bg-ink text-surface'
-                      : 'border-rule bg-surface text-muted hover:border-ink hover:text-ink'
+                      ? 'bg-slateEd text-white'
+                      : 'border border-rule bg-surface text-muted hover:border-slateEd hover:text-ink'
                   }`}
                 >
                   <span>{cat}</span>
-                  <span className={isActive ? 'text-surface/70' : 'text-subtle'}>{count}</span>
+                  <span
+                    className={`rounded-sm px-1.5 py-0.5 text-[10px] ${
+                      isActive ? 'bg-white/20 text-white' : 'bg-paper text-muted'
+                    }`}
+                  >
+                    {count}
+                  </span>
                 </button>
               );
             })}
@@ -72,78 +80,86 @@ export function JobSimulationsSection({ simulations }: JobSimulationsSectionProp
         </Reveal>
 
         {filteredItems.length === 0 ? (
-          <div className="border border-dashed border-rule bg-surface p-10 text-center">
-            <Laptop2 className="mx-auto h-7 w-7 text-subtle" />
-            <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-ink">
-              No Simulations Found
+          <div className="editorial-card flex flex-col items-center justify-center p-14 text-center">
+            <Laptop2 className="mb-3 h-8 w-8 text-muted" />
+            <p className="font-display text-xl font-semibold text-ink">No Simulations Found</p>
+            <p className="mt-2 max-w-md text-sm text-muted">
+              Virtual job simulations managed in the Admin Dashboard will appear here.
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-px border border-rule bg-rule md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filteredItems.map((sim, index) => {
               const doc = sim.document ?? null;
               const isImage = doc?.mimeType?.startsWith('image/');
               const resolvedPreview = doc?.previewUrl ? resolveMediaUrl(doc.previewUrl) : null;
 
               return (
-                <Reveal key={sim.id} delay={index * 0.03} className="flex bg-surface">
-                  <article className="group flex w-full flex-col">
-                    <div className="relative h-48 w-full overflow-hidden border-b border-rule bg-paper p-3">
+                <Reveal key={sim.id} delay={Math.min(index * 0.04, 0.25)} className="flex">
+                  <motion.article
+                    whileHover={{ y: -3 }}
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                    className="editorial-card group flex w-full flex-col overflow-hidden bg-surface"
+                  >
+                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-rule bg-paper p-3">
                       <div className="h-full w-full overflow-hidden border border-rule bg-surface">
                         {resolvedPreview && isImage ? (
                           <img
                             src={resolvedPreview}
                             alt={`${sim.issuer} — ${sim.title}`}
+                            loading="lazy"
                             className="editorial-photo h-full w-full object-cover"
                           />
                         ) : (
-                          <div className="flex h-full w-full flex-col items-center justify-center px-6 text-center">
+                          <div className="hairline-grid flex h-full w-full flex-col items-center justify-center bg-paper px-6 text-center">
                             {resolvedPreview ? (
-                              <FileText className="h-7 w-7 text-ink" />
+                              <FileText className="h-7 w-7 text-slateEd" />
                             ) : (
-                              <Laptop2 className="h-7 w-7 text-ink" />
+                              <Laptop2 className="h-7 w-7 text-slateEd" />
                             )}
-                            <span className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-subtle">
+                            <span className="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
                               {sim.issuer}
                             </span>
                           </div>
                         )}
                       </div>
 
-                      <div className="absolute inset-x-5 top-5 flex items-center justify-between">
-                        <span className="border border-ink bg-surface px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-ink">
+                      <div className="absolute inset-x-5 top-5 flex items-center justify-between gap-2">
+                        <span className="border border-slateEd/35 bg-surface/95 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-slateEd backdrop-blur-sm">
                           {sim.category || 'Other'}
                         </span>
-                        <span className="border border-rule bg-surface px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
-                          Forage
+                        <span className="border border-accent/40 bg-accent/10 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-accent backdrop-blur-sm">
+                          Forage Simulation
                         </span>
                       </div>
                     </div>
 
                     <div className="flex flex-1 flex-col p-6">
-                      <h3 className="font-display text-lg font-bold leading-snug text-ink">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                        {sim.issuer}
+                      </p>
+                      <h3 className="mt-2 font-display text-xl font-semibold leading-snug text-ink">
                         {sim.title}
                       </h3>
-                      <p className="mt-1 font-mono text-[11px] text-muted">{sim.issuer}</p>
 
                       {sim.issueDate && (
-                        <p className="mt-2 inline-flex items-center gap-1.5 font-mono text-[10px] text-subtle">
-                          <Calendar className="h-3 w-3 shrink-0" />
+                        <p className="mt-2.5 inline-flex items-center gap-1.5 font-mono text-[11px] text-muted">
+                          <Calendar className="h-3.5 w-3.5 shrink-0 text-slateEd" />
                           {sim.issueDate}
                         </p>
                       )}
 
                       {sim.description && (
-                        <p className="mt-3 text-xs leading-relaxed text-muted">{sim.description}</p>
+                        <p className="mt-3 text-sm leading-relaxed text-muted">{sim.description}</p>
                       )}
 
-                      <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-rule pt-4">
+                      <div className="mt-auto flex flex-wrap items-center gap-2.5 border-t border-rule pt-5">
                         <button
                           type="button"
                           onClick={() => setPreviewItem(sim)}
-                          className="btn-editorial-secondary inline-flex items-center gap-1.5 px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em]"
+                          className="btn-editorial-secondary inline-flex items-center gap-1.5 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em]"
                         >
-                          <Eye className="h-3 w-3" />
+                          <Eye className="h-3.5 w-3.5" />
                           View Certificate
                         </button>
 
@@ -152,14 +168,14 @@ export function JobSimulationsSection({ simulations }: JobSimulationsSectionProp
                             href={sim.credentialUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 border border-rule px-3 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted hover:border-ink hover:text-ink"
+                            className="inline-flex items-center gap-1.5 border border-slateEd/35 bg-slateEd/10 px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-slateEd transition-colors hover:bg-slateEd hover:text-white"
                           >
                             Verify <ExternalLink className="h-3 w-3" />
                           </a>
                         )}
                       </div>
                     </div>
-                  </article>
+                  </motion.article>
                 </Reveal>
               );
             })}

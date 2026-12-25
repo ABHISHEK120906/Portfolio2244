@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { BarChart3, Code2, Database, GitBranch, Wrench } from 'lucide-react';
 import {
   Bar,
   BarChart,
@@ -11,7 +12,6 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { GitBranch } from 'lucide-react';
 import { SectionHeader } from '../ui/SectionHeader';
 import { Reveal } from '../ui/Reveal';
 import type { GitHubSummary, PortfolioAnalytics, Skill } from '../../types/portfolio';
@@ -22,7 +22,7 @@ interface TwoWorldsSectionProps {
   github: GitHubSummary | null;
 }
 
-const PIE_COLORS = ['#171717', '#666666', '#999999'];
+const PIE_COLORS = ['#526D82', '#E8794F', '#A39B93'];
 
 export function TwoWorldsSection({ skills, analytics, github }: TwoWorldsSectionProps) {
   const [chartView, setChartView] = useState<'analytics' | 'projects' | 'github'>('analytics');
@@ -50,10 +50,10 @@ export function TwoWorldsSection({ skills, analytics, github }: TwoWorldsSection
     ['VS Code', 'AI Development Tools'].forEach((n) => toolNames.add(n));
 
     return [
-      { index: '02.1', title: 'Development', subtitle: 'Web, backend & mobile', items: Array.from(devNames) },
-      { index: '02.2', title: 'Database', subtitle: 'Relational & NoSQL modeling', items: Array.from(dbNames) },
-      { index: '02.3', title: 'Data Analytics', subtitle: 'BI, querying & insight', items: Array.from(dataNames) },
-      { index: '02.4', title: 'Tools', subtitle: 'Version control & workflow', items: Array.from(toolNames) },
+      { index: '01', title: 'Development', subtitle: 'Web, backend & mobile engineering', icon: Code2, accent: 'text-slateEd', borderAccent: 'hover:border-slateEd', items: Array.from(devNames) },
+      { index: '02', title: 'Database', subtitle: 'Relational & document data modeling', icon: Database, accent: 'text-accent', borderAccent: 'hover:border-accent', items: Array.from(dbNames) },
+      { index: '03', title: 'Data Analytics', subtitle: 'BI dashboards, querying & insight', icon: BarChart3, accent: 'text-accent', borderAccent: 'hover:border-accent', items: Array.from(dataNames) },
+      { index: '04', title: 'Tools', subtitle: 'Version control & daily workflow', icon: Wrench, accent: 'text-slateEd', borderAccent: 'hover:border-slateEd', items: Array.from(toolNames) },
     ];
   }, [skills]);
 
@@ -70,118 +70,98 @@ export function TwoWorldsSection({ skills, analytics, github }: TwoWorldsSection
     }));
 
   return (
-    <section id="skills" className="hairline-grid relative border-b border-rule py-20 sm:py-28">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+    <section id="skills" className="relative border-b border-rule py-24 sm:py-32">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
           <SectionHeader
             index="02"
             eyebrow="Skills & Technologies"
-            title="Development & Analytics Stack."
-            description="Only skills supported by actual project work, coursework, and verified certificates — no fabricated proficiency bars."
+            title="Two Disciplines, One Cohesive Craft"
+            description="Only skills verified in my project work, coursework, and certificates — organized across software development, databases, analytics, and tooling."
+            accent="data"
           />
         </Reveal>
 
-        {/* Minimal 4-column B&W Grid Table */}
-        <div className="grid grid-cols-1 gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
-          {groups.map((group, idx) => (
-            <Reveal key={group.title} delay={idx * 0.05} className="flex bg-surface">
-              <div className="flex w-full flex-col justify-between p-6 sm:p-7">
-                <div>
-                  <div className="flex items-center justify-between border-b border-rule pb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-subtle">
-                    <span>{group.index}</span>
-                    <span>{group.items.length}</span>
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {groups.map((group, idx) => {
+            const Icon = group.icon;
+            return (
+              <Reveal key={group.title} delay={idx * 0.06} className="flex">
+                <div className={`editorial-card flex w-full flex-col justify-between p-6 ${group.borderAccent}`}>
+                  <div>
+                    <div className="flex items-center justify-between border-b border-rule pb-4">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+                        {group.index}
+                      </span>
+                      <Icon className={`h-4 w-4 ${group.accent}`} />
+                    </div>
+                    <h3 className="mt-5 font-display text-2xl font-semibold text-ink">
+                      {group.title}
+                    </h3>
+                    <p className="mt-1 text-xs text-muted">{group.subtitle}</p>
+                    <ul className="mt-5 flex flex-wrap gap-2">
+                      {group.items.map((item) => (
+                        <li
+                          key={item}
+                          className="border border-rule bg-paper px-2.5 py-1 font-mono text-[11px] text-ink"
+                        >
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-ink">
-                    {group.title}
-                  </h3>
-                  <p className="mt-1 text-xs text-subtle">{group.subtitle}</p>
-
-                  <ul className="mt-5 space-y-1.5 border-t border-rule pt-4">
-                    {group.items.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-center justify-between py-0.5 text-sm text-ink"
-                      >
-                        <span>{item}</span>
-                        <span className="h-1 w-1 bg-ink/40" />
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="mt-6 border-t border-rule pt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                    {group.items.length} verified skills
+                  </p>
                 </div>
-              </div>
-            </Reveal>
-          ))}
+              </Reveal>
+            );
+          })}
         </div>
 
-        {/* Monochrome Live DB Analytics Chart Panel */}
         <Reveal delay={0.14} className="mt-10">
-          <div className="border border-rule bg-surface p-6 sm:p-8">
+          <div className="editorial-card p-6 sm:p-8">
             <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-rule pb-5">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-subtle">
-                  DB-Derived Metrics
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
+                  Live Database Metrics
                 </p>
-                <h3 className="mt-1 font-display text-xl font-bold text-ink">
+                <h3 className="mt-1 font-display text-2xl font-semibold text-ink">
                   Portfolio Capability Distribution
                 </h3>
               </div>
 
-              <div className="flex flex-wrap gap-1.5">
-                {(
-                  [
-                    { key: 'analytics', label: 'Analytics' },
-                    { key: 'projects', label: 'Projects' },
-                    { key: 'github', label: 'GitHub' },
-                  ] as const
-                ).map((tab) => (
-                  <button
-                    key={tab.key}
-                    type="button"
-                    onClick={() => setChartView(tab.key)}
-                    className={`px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors ${
-                      chartView === tab.key
-                        ? 'bg-ink text-surface'
-                        : 'border border-rule text-muted hover:border-ink hover:text-ink'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
+              <div className="flex flex-wrap gap-2">
+                {(['analytics', 'projects', 'github'] as const).map((key) => {
+                  const labels = { analytics: 'Analytics Skills', projects: 'Projects Mix', github: 'GitHub' };
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => setChartView(key)}
+                      className={`px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors ${
+                        chartView === key
+                          ? 'bg-ink text-paper'
+                          : 'border border-rule bg-paper text-muted hover:border-ink hover:text-ink'
+                      }`}
+                    >
+                      {labels[key]}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-              <div className="h-60 w-full lg:col-span-8">
+              <div className="h-64 w-full lg:col-span-8">
                 {chartView === 'analytics' && (
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart
-                      data={analytics.dataAnalyticsByCategory}
-                      margin={{ top: 8, right: 12, left: -18, bottom: 8 }}
-                    >
-                      <CartesianGrid stroke="#E5E5E5" strokeDasharray="3 3" vertical={false} />
-                      <XAxis
-                        dataKey="category"
-                        tick={{ fill: '#666666', fontSize: 11 }}
-                        axisLine={{ stroke: '#E5E5E5' }}
-                        tickLine={false}
-                      />
-                      <YAxis
-                        allowDecimals={false}
-                        tick={{ fill: '#666666', fontSize: 11 }}
-                        axisLine={false}
-                        tickLine={false}
-                      />
-                      <Tooltip
-                        cursor={{ fill: 'rgba(23,23,23,0.05)' }}
-                        contentStyle={{
-                          backgroundColor: '#FFFFFF',
-                          border: '1px solid #171717',
-                          borderRadius: 0,
-                          fontSize: 12,
-                          color: '#171717',
-                        }}
-                      />
-                      <Bar dataKey="count" name="Skills" fill="#171717" maxBarSize={48} />
+                    <BarChart data={analytics.dataAnalyticsByCategory} margin={{ top: 10, right: 12, left: -18, bottom: 10 }}>
+                      <CartesianGrid stroke="#D8D1C8" strokeDasharray="3 3" vertical={false} />
+                      <XAxis dataKey="category" tick={{ fill: '#77716B', fontSize: 11 }} axisLine={{ stroke: '#D8D1C8' }} tickLine={false} />
+                      <YAxis allowDecimals={false} tick={{ fill: '#77716B', fontSize: 11 }} axisLine={false} tickLine={false} />
+                      <Tooltip cursor={{ fill: 'rgba(232,121,79,0.08)' }} contentStyle={{ backgroundColor: '#FFFFFF', border: '1px solid #D8D1C8', borderRadius: 0, fontSize: 12, color: '#252525' }} />
+                      <Bar dataKey="count" name="Skills" fill="#E8794F" maxBarSize={52} />
                     </BarChart>
                   </ResponsiveContainer>
                 )}
@@ -189,30 +169,12 @@ export function TwoWorldsSection({ skills, analytics, github }: TwoWorldsSection
                 {chartView === 'projects' && (
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
-                      <Pie
-                        data={projectWorldData}
-                        dataKey="count"
-                        nameKey="name"
-                        cx="50%"
-                        cy="50%"
-                        innerRadius={56}
-                        outerRadius={88}
-                        paddingAngle={3}
-                        stroke="none"
-                      >
+                      <Pie data={projectWorldData} dataKey="count" nameKey="name" cx="50%" cy="50%" innerRadius={58} outerRadius={92} paddingAngle={3} stroke="none">
                         {projectWorldData.map((entry, idx) => (
                           <Cell key={entry.name} fill={PIE_COLORS[idx % PIE_COLORS.length]} />
                         ))}
                       </Pie>
-                      <Tooltip
-                        contentStyle={{
-                          backgroundColor: '#FFFFFF',
-                          border: '1px solid #171717',
-                          borderRadius: 0,
-                          fontSize: 12,
-                          color: '#171717',
-                        }}
-                      />
+                      <Tooltip contentStyle={{ backgroundColor: '#FFFFFF', border: '1px solid #D8D1C8', borderRadius: 0, fontSize: 12, color: '#252525' }} />
                     </PieChart>
                   </ResponsiveContainer>
                 )}
@@ -220,73 +182,39 @@ export function TwoWorldsSection({ skills, analytics, github }: TwoWorldsSection
                 {chartView === 'github' &&
                   (github?.configured && github.languages.length > 0 ? (
                     <ResponsiveContainer width="100%" height="100%">
-                      <BarChart
-                        data={github.languages}
-                        margin={{ top: 8, right: 12, left: -18, bottom: 8 }}
-                      >
-                        <CartesianGrid stroke="#E5E5E5" strokeDasharray="3 3" vertical={false} />
-                        <XAxis
-                          dataKey="name"
-                          tick={{ fill: '#666666', fontSize: 11 }}
-                          axisLine={{ stroke: '#E5E5E5' }}
-                          tickLine={false}
-                        />
-                        <YAxis
-                          allowDecimals={false}
-                          tick={{ fill: '#666666', fontSize: 11 }}
-                          axisLine={false}
-                          tickLine={false}
-                        />
-                        <Tooltip
-                          cursor={{ fill: 'rgba(23,23,23,0.05)' }}
-                          contentStyle={{
-                            backgroundColor: '#FFFFFF',
-                            border: '1px solid #171717',
-                            borderRadius: 0,
-                            fontSize: 12,
-                            color: '#171717',
-                          }}
-                        />
-                        <Bar dataKey="count" name="Repositories" fill="#444444" maxBarSize={48} />
+                      <BarChart data={github.languages} margin={{ top: 10, right: 12, left: -18, bottom: 10 }}>
+                        <CartesianGrid stroke="#D8D1C8" strokeDasharray="3 3" vertical={false} />
+                        <XAxis dataKey="name" tick={{ fill: '#77716B', fontSize: 11 }} axisLine={{ stroke: '#D8D1C8' }} tickLine={false} />
+                        <YAxis allowDecimals={false} tick={{ fill: '#77716B', fontSize: 11 }} axisLine={false} tickLine={false} />
+                        <Tooltip cursor={{ fill: 'rgba(82,109,130,0.08)' }} contentStyle={{ backgroundColor: '#FFFFFF', border: '1px solid #D8D1C8', borderRadius: 0, fontSize: 12, color: '#252525' }} />
+                        <Bar dataKey="count" name="Repositories" fill="#526D82" maxBarSize={52} />
                       </BarChart>
                     </ResponsiveContainer>
                   ) : (
-                    <div className="flex h-full flex-col items-center justify-center border border-dashed border-rule p-6 text-center">
-                      <GitBranch className="mb-2 h-6 w-6 text-subtle" />
-                      <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink">
+                    <div className="flex h-full flex-col items-center justify-center border border-dashed border-rule bg-paper p-6 text-center">
+                      <GitBranch className="mb-3 h-7 w-7 text-muted" />
+                      <p className="font-mono text-xs uppercase tracking-[0.16em] text-ink">
                         GitHub Integration Ready
                       </p>
-                      <p className="mt-1 text-xs text-muted">
-                        Connect your GitHub username in Admin to load live language stats.
+                      <p className="mt-1.5 max-w-sm text-xs text-muted">
+                        Connect your GitHub username in Admin Dashboard to display live language stats.
                       </p>
                     </div>
                   ))}
               </div>
 
-              <div className="grid grid-cols-3 gap-px border border-rule bg-rule lg:col-span-4 lg:grid-cols-1">
-                <div className="bg-paper p-4">
-                  <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-subtle">
-                    Full Stack
-                  </p>
-                  <p className="mt-1 font-display text-2xl font-bold text-ink">
-                    {analytics.counts.fullStackSkills}
-                  </p>
+              <div className="grid grid-cols-2 gap-4 lg:col-span-4 lg:grid-cols-1">
+                <div className="border border-rule bg-paper p-4">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">Full Stack Skills</p>
+                  <p className="mt-1 font-display text-3xl font-semibold text-ink">{analytics.counts.fullStackSkills}</p>
                 </div>
-                <div className="bg-paper p-4">
-                  <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-subtle">
-                    Analytics
-                  </p>
-                  <p className="mt-1 font-display text-2xl font-bold text-ink">
-                    {analytics.counts.dataAnalyticsSkills}
-                  </p>
+                <div className="border border-rule bg-paper p-4">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">Data Analytics Skills</p>
+                  <p className="mt-1 font-display text-3xl font-semibold text-ink">{analytics.counts.dataAnalyticsSkills}</p>
                 </div>
-                <div className="bg-paper p-4">
-                  <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-subtle">
-                    Credentials
-                  </p>
-                  <p className="mt-1 font-display text-2xl font-bold text-ink">
-                    {analytics.counts.certifications}
-                  </p>
+                <div className="col-span-2 border border-rule bg-paper p-4 lg:col-span-1">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">Verified Credentials</p>
+                  <p className="mt-1 font-display text-3xl font-semibold text-accent">{analytics.counts.certifications}</p>
                 </div>
               </div>
             </div>
