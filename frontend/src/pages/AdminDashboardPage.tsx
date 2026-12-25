@@ -574,7 +574,7 @@ function ProfileEditor({
         </div>
         <div>
           <label className={labelCls}>CGPA</label>
-          <input className={inputCls} value={form.cgpa} onChange={(e) => setForm({ ...form, cgpa: e.target.value })} placeholder="9.37" />
+          <input className={inputCls} value={form.cgpa} onChange={(e) => setForm({ ...form, cgpa: e.target.value })} placeholder="9.50" />
         </div>
         <div>
           <label className={labelCls}>Location</label>
