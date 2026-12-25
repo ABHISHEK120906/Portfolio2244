@@ -34,41 +34,41 @@ export function UniverseScene() {
     const icoGeo = new THREE.IcosahedronGeometry(1.75, 1);
     const wireGeo = new THREE.WireframeGeometry(icoGeo);
     const wireMat = new THREE.LineBasicMaterial({
-      color: 0xd4d4d8,
+      color: 0x58a6ff,
       transparent: true,
-      opacity: 0.16,
+      opacity: 0.22,
     });
     const core = new THREE.LineSegments(wireGeo, wireMat);
     group.add(core);
 
     // Inner subtle core points
     const corePointsMat = new THREE.PointsMaterial({
-      color: 0x7dd3fc,
-      size: 0.045,
+      color: 0x58a6ff,
+      size: 0.05,
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.7,
     });
     const corePoints = new THREE.Points(icoGeo, corePointsMat);
     group.add(corePoints);
 
-    // Orbit Ring 1 — Full Stack Development (sky steel)
-    const ring1Geo = new THREE.TorusGeometry(2.65, 0.008, 8, 120);
+    // Orbit Ring 1 — Full Stack Development (#58A6FF)
+    const ring1Geo = new THREE.TorusGeometry(2.65, 0.01, 8, 120);
     const ring1Mat = new THREE.MeshBasicMaterial({
-      color: 0x7dd3fc,
+      color: 0x58a6ff,
       transparent: true,
-      opacity: 0.34,
+      opacity: 0.42,
     });
     const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
     ring1.rotation.x = Math.PI * 0.38;
     ring1.rotation.y = Math.PI * 0.15;
     group.add(ring1);
 
-    // Orbit Ring 2 — Data Analytics (amber signal)
-    const ring2Geo = new THREE.TorusGeometry(3.25, 0.008, 8, 120);
+    // Orbit Ring 2 — Data Analytics (#FF9B54)
+    const ring2Geo = new THREE.TorusGeometry(3.25, 0.01, 8, 120);
     const ring2Mat = new THREE.MeshBasicMaterial({
-      color: 0xf59e0b,
+      color: 0xff9b54,
       transparent: true,
-      opacity: 0.28,
+      opacity: 0.36,
     });
     const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
     ring2.rotation.x = Math.PI * 0.62;

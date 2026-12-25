@@ -156,6 +156,8 @@ export function HeroSection({ profile }: HeroSectionProps) {
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            whileHover={{ rotateY: -6, rotateX: 4, scale: 1.02 }}
+            style={{ transformPerspective: 1000 }}
             className="lg:col-span-4 lg:flex lg:justify-end"
           >
             <div className="relative w-full max-w-[320px]">
@@ -186,7 +188,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
                       </p>
                     </div>
                     <span className="self-end font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-600">
-                      BCA • {profile?.cgpa || '9.37'}
+                      BCA • {profile?.cgpa || '9.50'}
                     </span>
                   </div>
                 )}

@@ -3,6 +3,7 @@ import { RefreshCw, AlertTriangle } from 'lucide-react';
 import { apiFetch } from '../api/client';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
+import { GlobalUniverseCanvas } from '../components/three/GlobalUniverseCanvas';
 import { HeroSection } from '../components/sections/HeroSection';
 import { AboutSection } from '../components/sections/AboutSection';
 import { TwoWorldsSection } from '../components/sections/TwoWorldsSection';
@@ -86,9 +87,10 @@ export function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-obsidian-950 text-zinc-100">
+    <div className="relative min-h-screen bg-obsidian-950 text-zinc-100">
+      <GlobalUniverseCanvas />
       <Navbar />
-      <main>
+      <main className="relative z-10">
         <HeroSection profile={data.profile} />
         <AboutSection profile={data.profile} />
         <TwoWorldsSection
@@ -128,7 +130,9 @@ export function HomePage() {
         <ResumeSection profile={data.profile} />
         <ContactSection profile={data.profile} />
       </main>
-      <Footer profile={data.profile} />
+      <div className="relative z-10">
+        <Footer profile={data.profile} />
+      </div>
     </div>
   );
 }
