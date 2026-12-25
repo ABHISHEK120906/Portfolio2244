@@ -8,6 +8,7 @@ import { AboutSection } from '../components/sections/AboutSection';
 import { TwoWorldsSection } from '../components/sections/TwoWorldsSection';
 import { ProjectsSection } from '../components/sections/ProjectsSection';
 import { CertificationsSection } from '../components/sections/CertificationsSection';
+import { JobSimulationsSection } from '../components/sections/JobSimulationsSection';
 import { AcademicRecordsSection } from '../components/sections/AcademicRecordsSection';
 import { ExperienceSection } from '../components/sections/ExperienceSection';
 import { ResumeSection } from '../components/sections/ResumeSection';
@@ -97,8 +98,18 @@ export function HomePage() {
         />
         <ProjectsSection projects={data.projects} />
         <CertificationsSection
-          certifications={data.certifications}
-          simulations={data.experiences.filter((e) => e.type === 'VIRTUAL_SIMULATION')}
+          certifications={data.certifications.filter(
+            (c) =>
+              !c.issuer.toLowerCase().includes('forage') &&
+              !c.title.toLowerCase().includes('job simulation')
+          )}
+        />
+        <JobSimulationsSection
+          simulations={data.certifications.filter(
+            (c) =>
+              c.issuer.toLowerCase().includes('forage') ||
+              c.title.toLowerCase().includes('job simulation')
+          )}
         />
         <AcademicRecordsSection
           profile={data.profile}
@@ -108,7 +119,11 @@ export function HomePage() {
         />
         <ExperienceSection
           experiences={data.experiences}
-          certifications={data.certifications}
+          certifications={data.certifications.filter(
+            (c) =>
+              !c.issuer.toLowerCase().includes('forage') &&
+              !c.title.toLowerCase().includes('job simulation')
+          )}
         />
         <ResumeSection profile={data.profile} />
         <ContactSection profile={data.profile} />

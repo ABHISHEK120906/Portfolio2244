@@ -28,7 +28,7 @@ const WORLD_LABELS: Record<string, string> = {
   HYBRID: 'Hybrid',
 };
 
-const PIE_COLORS = ['#7DD3FC', '#F59E0B', '#D4D4D8'];
+const PIE_COLORS = ['#58A6FF', '#FF9B54', '#AAB6C8'];
 
 export function TwoWorldsSection({ skills, analytics, github }: TwoWorldsSectionProps) {
   const [activeDevCategory, setActiveDevCategory] = useState<string>('All');
@@ -295,30 +295,30 @@ export function TwoWorldsSection({ skills, analytics, github }: TwoWorldsSection
                         data={analytics.dataAnalyticsByCategory}
                         margin={{ top: 12, right: 12, left: -18, bottom: 16 }}
                       >
-                        <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
+                        <CartesianGrid stroke="#34445A" strokeOpacity={0.5} vertical={false} />
                         <XAxis
                           dataKey="category"
-                          tick={{ fill: '#9BA1AE', fontSize: 11 }}
-                          axisLine={{ stroke: 'rgba(255,255,255,0.1)' }}
+                          tick={{ fill: '#AAB6C8', fontSize: 11 }}
+                          axisLine={{ stroke: '#34445A' }}
                           tickLine={false}
                         />
                         <YAxis
                           allowDecimals={false}
-                          tick={{ fill: '#9BA1AE', fontSize: 11 }}
+                          tick={{ fill: '#AAB6C8', fontSize: 11 }}
                           axisLine={false}
                           tickLine={false}
                         />
                         <Tooltip
-                          cursor={{ fill: 'rgba(245,158,11,0.08)' }}
+                          cursor={{ fill: 'rgba(255,155,84,0.08)' }}
                           contentStyle={{
-                            backgroundColor: '#0C0E13',
-                            border: '1px solid rgba(255,255,255,0.14)',
+                            backgroundColor: '#192438',
+                            border: '1px solid #34445A',
                             borderRadius: 0,
                             fontSize: 12,
-                            color: '#F4F4F6',
+                            color: '#F8FAFC',
                           }}
                         />
-                        <Bar dataKey="count" name="Skills" fill="#F59E0B" maxBarSize={52} />
+                        <Bar dataKey="count" name="Skills" fill="#FF9B54" maxBarSize={52} />
                       </BarChart>
                     </ResponsiveContainer>
                   )}
@@ -343,11 +343,11 @@ export function TwoWorldsSection({ skills, analytics, github }: TwoWorldsSection
                         </Pie>
                         <Tooltip
                           contentStyle={{
-                            backgroundColor: '#0C0E13',
-                            border: '1px solid rgba(255,255,255,0.14)',
+                            backgroundColor: '#192438',
+                            border: '1px solid #34445A',
                             borderRadius: 0,
                             fontSize: 12,
-                            color: '#F4F4F6',
+                            color: '#F8FAFC',
                           }}
                         />
                       </PieChart>
@@ -361,30 +361,30 @@ export function TwoWorldsSection({ skills, analytics, github }: TwoWorldsSection
                           data={github.languages}
                           margin={{ top: 12, right: 12, left: -18, bottom: 16 }}
                         >
-                          <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
+                          <CartesianGrid stroke="#34445A" strokeOpacity={0.5} vertical={false} />
                           <XAxis
                             dataKey="name"
-                            tick={{ fill: '#9BA1AE', fontSize: 11 }}
-                            axisLine={{ stroke: 'rgba(255,255,255,0.1)' }}
+                            tick={{ fill: '#AAB6C8', fontSize: 11 }}
+                            axisLine={{ stroke: '#34445A' }}
                             tickLine={false}
                           />
                           <YAxis
                             allowDecimals={false}
-                            tick={{ fill: '#9BA1AE', fontSize: 11 }}
+                            tick={{ fill: '#AAB6C8', fontSize: 11 }}
                             axisLine={false}
                             tickLine={false}
                           />
                           <Tooltip
-                            cursor={{ fill: 'rgba(125,211,252,0.08)' }}
+                            cursor={{ fill: 'rgba(88,166,255,0.08)' }}
                             contentStyle={{
-                              backgroundColor: '#0C0E13',
-                              border: '1px solid rgba(255,255,255,0.14)',
+                              backgroundColor: '#192438',
+                              border: '1px solid #34445A',
                               borderRadius: 0,
                               fontSize: 12,
-                              color: '#F4F4F6',
+                              color: '#F8FAFC',
                             }}
                           />
-                          <Bar dataKey="count" name="Repositories" fill="#7DD3FC" maxBarSize={52} />
+                          <Bar dataKey="count" name="Repositories" fill="#58A6FF" maxBarSize={52} />
                         </BarChart>
                       </ResponsiveContainer>
                     ) : (

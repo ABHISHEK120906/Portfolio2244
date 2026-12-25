@@ -115,7 +115,7 @@ export function AcademicRecordsSection({
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
           <SectionHeader
-            index="05"
+            index="06"
             eyebrow="Academic Records"
             title="Academic Performance Dashboard"
             description="Verified university standing at G. H. Raisoni SkillTech University. Missing semester records and subject marks are never calculated or invented."
@@ -214,29 +214,29 @@ export function AcademicRecordsSection({
                     data={chartData}
                     margin={{ top: 12, right: 16, left: -12, bottom: 4 }}
                   >
-                    <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
+                    <CartesianGrid stroke="#34445A" strokeOpacity={0.5} vertical={false} />
                     <XAxis
                       dataKey="label"
-                      stroke="#71717a"
+                      stroke="#AAB6C8"
                       fontSize={11}
                       tickLine={false}
-                      axisLine={{ stroke: 'rgba(255,255,255,0.1)' }}
+                      axisLine={{ stroke: '#34445A' }}
                     />
                     <YAxis
                       domain={[0, 10]}
                       ticks={[0, 2, 4, 6, 8, 10]}
-                      stroke="#71717a"
+                      stroke="#AAB6C8"
                       fontSize={11}
                       tickLine={false}
                       axisLine={false}
                     />
                     <Tooltip
-                      cursor={{ fill: 'rgba(255,255,255,0.03)' }}
+                      cursor={{ fill: 'rgba(88,166,255,0.08)' }}
                       contentStyle={{
-                        backgroundColor: '#09090b',
-                        border: '1px solid rgba(255,255,255,0.14)',
+                        backgroundColor: '#192438',
+                        border: '1px solid #34445A',
                         fontSize: '12px',
-                        color: '#f4f4f5',
+                        color: '#F8FAFC',
                       }}
                       formatter={(val: number) => [`${val.toFixed(2)} / 10`, 'Score']}
                     />
@@ -244,7 +244,7 @@ export function AcademicRecordsSection({
                       {chartData.map((entry, idx) => (
                         <Cell
                           key={`${entry.label}-${idx}`}
-                          fill={entry.kind === 'cgpa' ? '#fbbf24' : '#7dd3fc'}
+                          fill={entry.kind === 'cgpa' ? '#FF9B54' : '#58A6FF'}
                         />
                       ))}
                     </Bar>

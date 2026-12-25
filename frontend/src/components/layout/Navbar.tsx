@@ -8,6 +8,7 @@ const NAV_ITEMS = [
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
   { id: 'certifications', label: 'Certifications' },
+  { id: 'simulations', label: 'Simulations' },
   { id: 'academics', label: 'Academics' },
   { id: 'experience', label: 'Experience' },
   { id: 'resume', label: 'Resume' },

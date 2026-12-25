@@ -20,7 +20,7 @@ export function ExperienceSection({ experiences, certifications }: ExperienceSec
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
           <SectionHeader
-            index="06"
+            index="07"
             eyebrow="Experience & Achievements"
             title="Verified Experience, Simulations & Credentials"
             description="Internships and work experience are clearly differentiated from Forage virtual job simulations and certifications."

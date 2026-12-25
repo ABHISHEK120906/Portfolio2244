@@ -104,8 +104,8 @@ export function CertificationsSection({
           <SectionHeader
             index="04"
             eyebrow="Certifications & Achievements"
-            title="Verified Credentials & Simulations"
-            description="Completed certifications and Forage virtual job simulations. Only admin-approved certificate previews are displayed publicly."
+            title="Verified Courses, Internships & Hackathons"
+            description="Completed course certificates, internship credentials, and hackathons — kept separate from Forage virtual job simulations."
             accent="data"
           />
         </Reveal>
