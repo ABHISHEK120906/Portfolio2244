@@ -36,7 +36,7 @@ In `backend/.env`, set:
 ### 2. Install Dependencies
 
 ```bash
-npm --prefix backend install
+npm --prefix backend installbol
 ------
 ```
 
