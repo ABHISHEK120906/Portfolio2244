@@ -60,8 +60,15 @@ app.use('/uploads/documents', (_req, res) => {
   res.status(403).json({ error: 'Direct access to private documents is forbidden.' });
 });
 
-// Serve public uploaded resume/media files only
-app.use('/uploads', express.static(path.resolve(process.cwd(), 'uploads')));
+// Serve public uploaded resume/media files only (resolve both cwd and dist-relative paths for Vercel)
+const staticUploadsCandidates = [
+  path.resolve(process.cwd(), 'uploads'),
+  path.resolve(__dirname, '..', 'uploads'),
+  path.resolve(process.cwd(), 'backend', 'uploads'),
+];
+for (const dir of Array.from(new Set(staticUploadsCandidates))) {
+  app.use('/uploads', express.static(dir));
+}
 
 app.get('/', (_req, res) => {
   res.json({

@@ -5,5 +5,25 @@ dist/
 .env.*.local
 backend/uploads/*
 !backend/uploads/.gitkeep
+!backend/uploads/profile-abhishek.jpg
+!backend/uploads/resume-abhishek.png
+!backend/uploads/documents/
+backend/uploads/documents/*
+# Allow only publicly approved certificates (keep private marksheets strictly ignored)
+!backend/uploads/documents/doc-1798208495056-3f6943492558677e.png
+!backend/uploads/documents/doc-1798208496480-2167e099df9ee462.jpg
+!backend/uploads/documents/doc-1798208497384-164566ff89caf14d.png
+!backend/uploads/documents/doc-1798208498263-b32b24a161af7c89.jpg
+!backend/uploads/documents/doc-1798208499132-7fad411f0d9717c6.jpg
+!backend/uploads/documents/doc-1798208499996-e5c64560887392ae.jpg
+!backend/uploads/documents/doc-1798208502216-4229fcd71ac103e8.jpg
+!backend/uploads/documents/doc-1798208505021-a1c2d37c2a8ec1fe.jpg
+!backend/uploads/documents/doc-1798208507416-a0aab3358ffed362.png
+!backend/uploads/documents/doc-1798208508284-f2a54903c694b582.jpg
+!backend/uploads/documents/doc-1798208510919-352b96736d32a617.jpg
+!backend/uploads/documents/doc-1798209261151-117ce16d7bbd14db.jpg
+!backend/uploads/documents/doc-1798209668063-b50945ac42ae9062.jpg
+!backend/uploads/documents/doc-1798209669738-053022761aa8a688.jpg
+!backend/uploads/documents/doc-1798209670633-a557ca206a042775.jpg
 *.log
 .DS_Store

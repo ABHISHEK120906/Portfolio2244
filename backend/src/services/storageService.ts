@@ -97,15 +97,20 @@ export function resolvePrivateDocPath(storageKey: string): string | null {
   if (base !== storageKey || base.includes('..') || base.includes('/') || base.includes('\\')) {
     return null;
   }
-  const primaryPath = path.resolve(privateDocsDir, base);
-  if (primaryPath.startsWith(privateDocsDir) && fs.existsSync(primaryPath)) {
-    return primaryPath;
+  const readDirs = [
+    privateDocsDir,
+    path.resolve(__dirname, '..', '..', 'uploads', 'documents'),
+    path.resolve(process.cwd(), 'backend', 'uploads', 'documents'),
+    tempPrivateDocsDir,
+  ];
+  for (const dir of Array.from(new Set(readDirs))) {
+    const candidate = path.resolve(dir, base);
+    if (candidate.startsWith(dir) && fs.existsSync(candidate)) {
+      return candidate;
+    }
   }
-  const tempPath = path.resolve(tempPrivateDocsDir, base);
-  if (tempPath.startsWith(tempPrivateDocsDir) && fs.existsSync(tempPath)) {
-    return tempPath;
-  }
-  return primaryPath.startsWith(privateDocsDir) ? primaryPath : null;
+  const fallback = path.resolve(privateDocsDir, base);
+  return fallback.startsWith(privateDocsDir) ? fallback : null;
 }
 
 export function deletePrivateFile(storageKey: string): void {
