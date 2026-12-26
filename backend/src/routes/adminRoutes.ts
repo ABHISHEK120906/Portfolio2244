@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import path from 'path';
+import os from 'os';
 import fs from 'fs';
 import multer from 'multer';
 import { prisma } from '../lib/prisma';
@@ -26,13 +27,27 @@ const router = Router();
 router.use(requireAuth);
 
 // Safe local uploads directory (also supports external URLs in DB for stateless deployments)
+// On serverless environments (e.g. Vercel), process.cwd() is read-only, so lazily fall back to /tmp.
 const uploadsDir = path.resolve(process.cwd(), 'uploads');
-if (!fs.existsSync(uploadsDir)) {
-  fs.mkdirSync(uploadsDir, { recursive: true });
+const tempUploadsDir = path.resolve(os.tmpdir(), 'uploads');
+
+function ensureWritableUploadsDir(): string {
+  const candidates = process.env.VERCEL ? [tempUploadsDir] : [uploadsDir, tempUploadsDir];
+  for (const dir of candidates) {
+    try {
+      if (!fs.existsSync(dir)) {
+        fs.mkdirSync(dir, { recursive: true });
+      }
+      return dir;
+    } catch {
+      // Read-only filesystem — try next writable candidate
+    }
+  }
+  return tempUploadsDir;
 }
 
 const storage = multer.diskStorage({
-  destination: (_req, _file, cb) => cb(null, uploadsDir),
+  destination: (_req, _file, cb) => cb(null, ensureWritableUploadsDir()),
   filename: (_req, file, cb) => {
     const ext = path.extname(file.originalname).toLowerCase();
     const safeExt = ['.pdf', '.png', '.jpg', '.jpeg', '.webp'].includes(ext) ? ext : '';

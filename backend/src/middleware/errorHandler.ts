@@ -36,6 +36,14 @@ export function errorHandler(
     return;
   }
 
+  if (err instanceof Prisma.PrismaClientInitializationError) {
+    console.error('Prisma initialization error:', err.message);
+    res.status(503).json({
+      error: 'Database connection failed. Verify DATABASE_URL and ensure Neon PostgreSQL is running.',
+    });
+    return;
+  }
+
   if (err instanceof Prisma.PrismaClientKnownRequestError) {
     if (err.code === 'P2002') {
       res.status(409).json({ error: 'A record with this unique value already exists.' });

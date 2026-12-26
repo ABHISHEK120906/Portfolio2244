@@ -1,4 +1,5 @@
 import path from 'path';
+import os from 'os';
 import fs from 'fs';
 import crypto from 'crypto';
 import type { Request } from 'express';
@@ -7,10 +8,26 @@ import { AppError } from '../middleware/errorHandler';
 
 // Private directory for certificates and marksheets — NOT served via express.static.
 // Files are only streamed through authorized API routes that verify admin auth or isApproved=true.
+// On serverless environments (e.g. Vercel), process.cwd() is read-only, so we lazily fall back to /tmp.
 export const privateDocsDir = path.resolve(process.cwd(), 'uploads', 'documents');
+const tempPrivateDocsDir = path.resolve(os.tmpdir(), 'uploads', 'documents');
 
-if (!fs.existsSync(privateDocsDir)) {
-  fs.mkdirSync(privateDocsDir, { recursive: true });
+function ensureWritablePrivateDocsDir(): string {
+  const candidates = process.env.VERCEL
+    ? [tempPrivateDocsDir]
+    : [privateDocsDir, tempPrivateDocsDir];
+
+  for (const dir of candidates) {
+    try {
+      if (!fs.existsSync(dir)) {
+        fs.mkdirSync(dir, { recursive: true });
+      }
+      return dir;
+    } catch {
+      // Read-only filesystem — try next writable candidate
+    }
+  }
+  return tempPrivateDocsDir;
 }
 
 const ALLOWED_EXTENSIONS = new Set(['.pdf', '.png', '.jpg', '.jpeg', '.webp']);
@@ -48,7 +65,7 @@ export function generateStorageKey(originalName: string, mimeType: string): stri
 
 const privateStorage = multer.diskStorage({
   destination: (_req, _file, cb) => {
-    cb(null, privateDocsDir);
+    cb(null, ensureWritablePrivateDocsDir());
   },
   filename: (_req, file, cb) => {
     cb(null, generateStorageKey(file.originalname, file.mimetype));
@@ -80,11 +97,15 @@ export function resolvePrivateDocPath(storageKey: string): string | null {
   if (base !== storageKey || base.includes('..') || base.includes('/') || base.includes('\\')) {
     return null;
   }
-  const fullPath = path.resolve(privateDocsDir, base);
-  if (!fullPath.startsWith(privateDocsDir)) {
-    return null;
+  const primaryPath = path.resolve(privateDocsDir, base);
+  if (primaryPath.startsWith(privateDocsDir) && fs.existsSync(primaryPath)) {
+    return primaryPath;
   }
-  return fullPath;
+  const tempPath = path.resolve(tempPrivateDocsDir, base);
+  if (tempPath.startsWith(tempPrivateDocsDir) && fs.existsSync(tempPath)) {
+    return tempPath;
+  }
+  return primaryPath.startsWith(privateDocsDir) ? primaryPath : null;
 }
 
 export function deletePrivateFile(storageKey: string): void {

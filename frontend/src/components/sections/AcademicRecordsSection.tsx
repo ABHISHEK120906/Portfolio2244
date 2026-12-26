@@ -48,7 +48,9 @@ export function AcademicRecordsSection({
   const currentSgpa = profile?.sgpa || '9.96';
   const overallCgpa = profile?.cgpa || '9.50';
 
-  const chartData = useMemo(() => {
+  const chartData = useMemo<
+    Array<{ label: string; value: number; kind: 'semester' | 'sgpa' | 'cgpa' }>
+  >(() => {
     const semPoints = academicRecords
       .filter((r) => r.sgpa && !Number.isNaN(Number(r.sgpa)))
       .map((r) => ({
@@ -187,7 +189,11 @@ export function AcademicRecordsSection({
                         fontSize: '12px',
                         color: '#252525',
                       }}
-                      formatter={(val: number) => [`${val.toFixed(2)} / 10`, 'Score']}
+                      formatter={(val) => {
+                        const num = typeof val === 'number' ? val : Number(val);
+                        const display = Number.isFinite(num) ? num.toFixed(2) : String(val ?? '');
+                        return [`${display} / 10`, 'Score'];
+                      }}
                     />
                     <Bar dataKey="value" maxBarSize={54}>
                       {chartData.map((entry, idx) => (
